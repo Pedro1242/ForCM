@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"pulse_visor"
+display_name = "Visor de Pulso"
+ability_type = 0
+description = "Revela siluetas enemigas a través de muros durante 6 segundos."
+core_energy_cost = 105.0
+passive_core_per_sec = 2.8
+core_energy_per_damage = 0.08
+duration_seconds = 6.0
+effect_radius = 35.0
+speed_multiplier = 1.0
+melee_damage_multiplier = 1.0
+hard_melee_damage_cap = 110.0
+deployable_health = 0.0
+slow_factor = 0.0
+silence_duration = 0.0

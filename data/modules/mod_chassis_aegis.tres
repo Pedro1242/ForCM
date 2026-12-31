@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GearModuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/gear_module_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mod_chassis_aegis"
+display_name = "Chasis Blindado Aegis"
+slot = 1
+star_tier = 1
+upgrade_level = 1
+max_health_bonus_pct = 0.06
+health_regen_bonus_pct = 0.08
+reload_speed_bonus_pct = 0.0
+core_gain_bonus_pct = 0.0
+spread_reduction_pct = 0.0
+duplicates_to_fuse = 3
+upgrade_credits_base = 150

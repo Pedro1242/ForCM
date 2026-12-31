@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"optical_camo"
+display_name = "Camuflaje Óptico"
+ability_type = 2
+description = "Camuflaje temporal, velocidad extra y ataque cuerpo a cuerpo potenciado (con tope justo anti-one-shot)."
+core_energy_cost = 85.0
+passive_core_per_sec = 3.4
+core_energy_per_damage = 0.095
+duration_seconds = 6.0
+effect_radius = 0.0
+speed_multiplier = 1.25
+melee_damage_multiplier = 1.9
+hard_melee_damage_cap = 135.0
+deployable_health = 0.0
+slow_factor = 0.0
+silence_duration = 0.0

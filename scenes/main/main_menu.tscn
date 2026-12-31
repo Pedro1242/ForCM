@@ -1,0 +1,1462 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu_controller.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/lobby_preview_3d.gd" id="2_preview"]
+[ext_resource type="Theme" path="res://assets/ui/vanguard_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/credits.svg" id="4_ic_credits"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/scrap.svg" id="5_ic_scrap"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/cloud_ok.svg" id="6_ic_cloud"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/audio_on.svg" id="7_ic_audio"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pill"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.055, 0.095, 0.16, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.72, 0.95, 0.45)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+bg_color = Color(0.075, 0.11, 0.17, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.72, 0.96, 0.42)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_deploy"]
+bg_color = Color(0.11, 0.58, 0.82, 1)
+border_width_bottom = 3
+border_color = Color(0.32, 0.88, 1, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat_hp"]
+bg_color = Color(0.24, 0.86, 0.54, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat_spd"]
+bg_color = Color(0.25, 0.82, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat_dmg"]
+bg_color = Color(1, 0.56, 0.22, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat_core"]
+bg_color = Color(0.95, 0.82, 0.26, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.032, 0.052, 0.092, 1)
+
+[node name="TopAccentLine" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.22, 0.84, 1, 0.85)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="VBoxContainer" parent="Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TitleLabel" type="Label" parent="Margin/RootVBox/HeaderRow/Header"]
+modulate = Color(0.32, 0.92, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "VANGUARD // ZERO PROTOCOL"
+
+[node name="PlayerXpRow" type="HBoxContainer" parent="Margin/RootVBox/HeaderRow/Header"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ProfileBarLabel" type="Label" parent="Margin/RootVBox/HeaderRow/Header/PlayerXpRow"]
+modulate = Color(0.9, 0.95, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Vanguard-01 • Nv 1"
+
+[node name="HeaderXpBar" type="ProgressBar" parent="Margin/RootVBox/HeaderRow/Header/PlayerXpRow"]
+custom_minimum_size = Vector2(120, 8)
+layout_mode = 2
+size_flags_vertical = 4
+value = 25.0
+show_percentage = false
+
+[node name="CreditsPill" type="PanelContainer" parent="Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="Row" type="HBoxContainer" parent="Margin/RootVBox/HeaderRow/CreditsPill"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="TextureRect" parent="Margin/RootVBox/HeaderRow/CreditsPill/Row"]
+modulate = Color(1, 0.84, 0.28, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("4_ic_credits")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderCreditsLabel" type="Label" parent="Margin/RootVBox/HeaderRow/CreditsPill/Row"]
+modulate = Color(1, 0.92, 0.6, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "600"
+
+[node name="ScrapPill" type="PanelContainer" parent="Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="Row" type="HBoxContainer" parent="Margin/RootVBox/HeaderRow/ScrapPill"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="TextureRect" parent="Margin/RootVBox/HeaderRow/ScrapPill/Row"]
+modulate = Color(0.55, 0.85, 1, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("5_ic_scrap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderScrapLabel" type="Label" parent="Margin/RootVBox/HeaderRow/ScrapPill/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "40"
+
+[node name="CloudPill" type="PanelContainer" parent="Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="Row" type="HBoxContainer" parent="Margin/RootVBox/HeaderRow/CloudPill"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CloudPillIcon" type="TextureRect" parent="Margin/RootVBox/HeaderRow/CloudPill/Row"]
+modulate = Color(0.35, 0.95, 0.62, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("6_ic_cloud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloudPillLabel" type="Label" parent="Margin/RootVBox/HeaderRow/CloudPill/Row"]
+modulate = Color(0.35, 0.95, 0.62, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Nube"
+
+[node name="BtnLobbyMusic" type="Button" parent="Margin/RootVBox/HeaderRow"]
+custom_minimum_size = Vector2(118, 32)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Música"
+icon = ExtResource("7_ic_audio")
+expand_icon = true
+
+[node name="Tabs" type="TabContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Despliegue" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 0
+
+[node name="Columns" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LeftCol" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns"]
+custom_minimum_size = Vector2(298, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AgentsTitle" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol"]
+modulate = Color(0.7, 0.86, 0.96, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "SELECCIONAR AGENTE"
+
+[node name="OpScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OperatorList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol/OpScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DailyMissionsPanel" type="PanelContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol/DailyMissionsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="MissionsVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol/DailyMissionsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MissionsHeader" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol/DailyMissionsPanel/Margin/MissionsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MissionsTitle" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol/DailyMissionsPanel/Margin/MissionsVBox/MissionsHeader"]
+modulate = Color(1, 0.84, 0.34, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "MISIONES DIARIAS"
+
+[node name="DailyMissionsProgressLabel" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol/DailyMissionsPanel/Margin/MissionsVBox/MissionsHeader"]
+modulate = Color(0.65, 0.88, 0.98, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "0/3 • Hoy"
+
+[node name="DailyMissionsList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/LeftCol/DailyMissionsPanel/Margin/MissionsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CenterCol" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PreviewPanel" type="PanelContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/CenterCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/CenterCol/PreviewPanel"]
+layout_mode = 2
+stretch = true
+
+[node name="LobbyPreview3D" type="SubViewport" parent="Margin/RootVBox/Tabs/Despliegue/Columns/CenterCol/PreviewPanel/ViewportContainer"]
+handle_input_locally = false
+size = Vector2i(360, 320)
+render_target_update_mode = 4
+script = ExtResource("2_preview")
+
+[node name="InspectButtons" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/CenterCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnViewAgent" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/CenterCol/InspectButtons"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ver Agente 3D"
+
+[node name="BtnViewWeapon" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/CenterCol/InspectButtons"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ver Arma 3D"
+
+[node name="PreviewCaptionLabel" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/CenterCol"]
+modulate = Color(0.84, 0.92, 0.98, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "VEKTOR  •  Pulse Rifle MK-I  •  Visor de Pulso"
+horizontal_alignment = 1
+
+[node name="RightCol" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="StatsVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OpHeaderLabel" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "VEKTOR — ATACANTE (AETHERIS)"
+
+[node name="OpAbilityLabel" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox"]
+modulate = Color(0.76, 0.88, 0.96, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Habilidad [Q]: Visor de Pulso"
+autowrap_mode = 3
+
+[node name="StatGrid" type="GridContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="HpLbl" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Vida: 220"
+
+[node name="HpBar" type="ProgressBar" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+custom_minimum_size = Vector2(180, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBox_stat_hp")
+max_value = 360.0
+value = 220.0
+show_percentage = false
+
+[node name="SpdLbl" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Movilidad: 8.5"
+
+[node name="SpdBar" type="ProgressBar" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+custom_minimum_size = Vector2(180, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBox_stat_spd")
+max_value = 10.5
+value = 8.5
+show_percentage = false
+
+[node name="DpsLbl" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Potencia: 186"
+
+[node name="DpsBar" type="ProgressBar" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+custom_minimum_size = Vector2(180, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBox_stat_dmg")
+max_value = 260.0
+value = 186.0
+show_percentage = false
+
+[node name="CoreLbl" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Núcleo: 105"
+
+[node name="CoreBar" type="ProgressBar" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox/StatGrid"]
+custom_minimum_size = Vector2(180, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBox_stat_core")
+max_value = 140.0
+value = 105.0
+show_percentage = false
+
+[node name="ModulesBonusLabel" type="Label" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/StatsPanel/Margin/StatsVBox"]
+modulate = Color(0.55, 0.9, 0.72, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Bonos de Módulos: +0% Vida | +0% Núcleo"
+autowrap_mode = 3
+
+[node name="MapButtons" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnMapSector01" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/MapButtons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sector 01"
+
+[node name="BtnMapSector02" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/MapButtons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Refinería Oxide"
+
+[node name="BtnMapSector03" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/MapButtons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Azotea Zenith"
+
+[node name="ModeButtons" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnModeZone" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/ModeButtons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Control de Zona 4v4"
+
+[node name="BtnModeHorde" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/ModeButtons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Horda PvE (1-20)"
+
+[node name="DiffButtons" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnDiffEasy" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/DiffButtons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "IA Fácil"
+
+[node name="BtnDiffNormal" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/DiffButtons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "IA Normal"
+
+[node name="BtnDiffHard" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/DiffButtons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "IA Difícil"
+
+[node name="PresetOption" type="OptionButton" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol"]
+layout_mode = 2
+
+[node name="ActionRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnDeploy" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_deploy")
+text = "▶ DESPLEGAR"
+
+[node name="BtnTestArena" type="Button" parent="Margin/RootVBox/Tabs/Despliegue/Columns/RightCol/ActionRow"]
+custom_minimum_size = Vector2(128, 44)
+layout_mode = 2
+text = "Sandbox"
+
+[node name="Forja" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 1
+
+[node name="ForgeVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Forja"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EquippedSummaryLabel" type="Label" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox"]
+modulate = Color(0.35, 0.88, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Módulos equipados..."
+autowrap_mode = 3
+
+[node name="FusionTitle" type="Label" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "FUSIÓN GARANTIZADA 3-a-1 (1–6★, 0 % AZAR):"
+
+[node name="FusionBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CraftTitle" type="Label" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Fabricación directa 1★ (con Créditos de partida):"
+
+[node name="CraftButtons" type="GridContainer" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="InvTitle" type="Label" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Inventario de Módulos:"
+
+[node name="InvScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InventoryList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Forja/ForgeVBox/InvScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Maestria" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 2
+
+[node name="MasteryVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Maestria"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AccountStatsLabel" type="Label" parent="Margin/RootVBox/Tabs/Maestria/MasteryVBox"]
+modulate = Color(0.35, 0.88, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Estadísticas de cuenta..."
+
+[node name="MasteryScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/Maestria/MasteryVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MasteryList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Maestria/MasteryVBox/MasteryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="LAN Local" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 3
+
+[node name="NetVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NetStatusLabel" type="Label" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox"]
+modulate = Color(0.35, 0.9, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Estado LAN: Modo Offline (Host local 127.0.0.1)"
+
+[node name="NetColumns" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="HostCard" type="PanelContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="HostBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HostTitle" type="Label" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "CREAR SALA (HOST LAN)"
+
+[node name="RoomNameInput" type="LineEdit" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+placeholder_text = "Nombre de tu sala (ej. Sala Táctica)"
+
+[node name="HostModeRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnHostZone" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostModeRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Control de Zona 4v4"
+
+[node name="BtnHostHorde" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostModeRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Horda PvE"
+
+[node name="HostMapRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnHostMap01" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostMapRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sector 01"
+
+[node name="BtnHostMap02" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostMapRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Refinería"
+
+[node name="BtnHostMap03" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostMapRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Azotea Zenith"
+
+[node name="HostPortRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HostPortLbl" type="Label" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostPortRow"]
+layout_mode = 2
+text = "Puerto UDP:"
+
+[node name="HostPortInput" type="LineEdit" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostPortRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "24565"
+
+[node name="LanIpRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LanIpLabel" type="Label" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/LanIpRow"]
+modulate = Color(0.55, 0.92, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Tu IP local: 127.0.0.1:24565"
+
+[node name="BtnCopyLanIp" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/LanIpRow"]
+custom_minimum_size = Vector2(96, 26)
+layout_mode = 2
+text = "Copiar IP"
+
+[node name="HostActions" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnHostCreate" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostActions"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "✚ Abrir Sala LAN"
+
+[node name="BtnDisconnect" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/HostActions"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "✕ Cerrar / Salir"
+
+[node name="BtnHostStart" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+disabled = true
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_deploy")
+text = "▶ Iniciar Partida para Todos"
+
+[node name="TeamSelectRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnTeamAetheris" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/TeamSelectRow"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "● AETHERIS (0/4)"
+
+[node name="BtnTeamOxide" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox/TeamSelectRow"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "● OXIDE (0/4)"
+
+[node name="RosterList" type="Label" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/HostCard/Margin/HostBox"]
+modulate = Color(0.84, 0.92, 0.98, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+text = "Abre una sala para anunciar automáticamente en tu red local."
+autowrap_mode = 3
+
+[node name="BrowserCard" type="PanelContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="BrowserBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BrowserHeader" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BrowserTitle" type="Label" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox/BrowserHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "SALAS DETECTADAS EN LAN"
+
+[node name="BtnRefreshLan" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox/BrowserHeader"]
+custom_minimum_size = Vector2(126, 30)
+layout_mode = 2
+text = "↻ Refrescar"
+
+[node name="LanRoomsScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LanRoomsList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox/LanRoomsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="DirectSep" type="HSeparator" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox"]
+layout_mode = 2
+
+[node name="DirectTitle" type="Label" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox"]
+modulate = Color(0.75, 0.86, 0.94, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Conexión directa por IP (127.0.0.1 o Servidor Dedicado Docker):"
+
+[node name="JoinIpRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="JoinIpInput" type="LineEdit" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox/JoinIpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "IP del Host o VPS"
+
+[node name="JoinPortInput" type="LineEdit" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox/JoinIpRow"]
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+text = "24565"
+
+[node name="BtnJoin" type="Button" parent="Margin/RootVBox/Tabs/LAN Local/NetVBox/NetColumns/BrowserCard/Margin/BrowserBox/JoinIpRow"]
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 2
+text = "Conectar"
+
+[node name="Online" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 4
+
+[node name="OnlineVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Online"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OnlineStatusLabel" type="Label" parent="Margin/RootVBox/Tabs/Online/OnlineVBox"]
+modulate = Color(0.32, 0.96, 0.68, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Estado Online: Listo — Crea una sala global (PC o celular) o únete a un amigo en 1 clic."
+
+[node name="OnlineColumns" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="OnlineHostCard" type="PanelContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="OnlineHostBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="OnlineHostTitle" type="Label" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "CREAR SALA ONLINE (GLOBAL • CELULAR O PC)"
+
+[node name="OnlineRoomNameInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+layout_mode = 2
+placeholder_text = "Nombre de sala Online (ej. Sala de Pedro)"
+
+[node name="OnlineModeRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnOnlineZone" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineModeRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Control de Zona 4v4"
+
+[node name="BtnOnlineHorde" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineModeRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Horda PvE"
+
+[node name="OnlineMapRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnOnlineMap01" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineMapRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sector 01"
+
+[node name="BtnOnlineMap02" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineMapRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Refinería"
+
+[node name="BtnOnlineMap03" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineMapRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Azotea Zenith"
+
+[node name="OnlineActions" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnOnlineHost" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineActions"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "🌐 Abrir Sala Online"
+
+[node name="BtnOnlineLeave" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineActions"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "✕ Cerrar / Salir"
+
+[node name="BtnOnlineStart" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+disabled = true
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_deploy")
+text = "▶ Iniciar Partida Online"
+
+[node name="OnlineCodeRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OnlineCodeLabel" type="Label" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineCodeRow"]
+modulate = Color(1, 0.86, 0.34, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Código de sala: —"
+
+[node name="BtnCopyRoomCode" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineCodeRow"]
+custom_minimum_size = Vector2(96, 28)
+layout_mode = 2
+disabled = true
+text = "Copiar"
+
+[node name="OnlineTeamRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnOnlineAetheris" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineTeamRow"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "● AETHERIS (0/4)"
+
+[node name="BtnOnlineOxide" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox/OnlineTeamRow"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "● OXIDE (0/4)"
+
+[node name="OnlineRosterList" type="Label" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineHostCard/Margin/OnlineHostBox"]
+modulate = Color(0.84, 0.92, 0.98, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+text = "Abre una sala Online para que amigos desde cualquier país te vean en la lista global."
+autowrap_mode = 3
+
+[node name="OnlineBrowserCard" type="PanelContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="OnlineBrowserBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OnlineBrowserHeader" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OnlineBrowserTitle" type="Label" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox/OnlineBrowserHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "SALAS ONLINE ACTIVAS (GLOBAL)"
+
+[node name="BtnRefreshOnline" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox/OnlineBrowserHeader"]
+custom_minimum_size = Vector2(126, 30)
+layout_mode = 2
+text = "↻ Refrescar"
+
+[node name="OnlineRoomsScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OnlineRoomsList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox/OnlineRoomsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="OnlineCodeSep" type="HSeparator" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox"]
+layout_mode = 2
+
+[node name="OnlineJoinCodeTitle" type="Label" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox"]
+modulate = Color(0.75, 0.86, 0.94, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "O únete directamente con el código de sala de tu amigo (ej. VG-4829):"
+
+[node name="OnlineJoinCodeRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OnlineCodeInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox/OnlineJoinCodeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Código de sala (ej. VG-4829)"
+
+[node name="BtnJoinByCode" type="Button" parent="Margin/RootVBox/Tabs/Online/OnlineVBox/OnlineColumns/OnlineBrowserCard/Margin/OnlineBrowserBox/OnlineJoinCodeRow"]
+custom_minimum_size = Vector2(104, 32)
+layout_mode = 2
+text = "Unirse"
+
+[node name="Perfil y Ranking" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 5
+
+[node name="ProfileCols" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AuthCol" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="AuthTitle" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "IDENTIDAD Y REGISTRO SEGURO (LOCAL -> CLOUD)"
+
+[node name="SessionBadgeLabel" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol"]
+modulate = Color(0.35, 0.9, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Sesión: Invitado (Vanguard-01)"
+autowrap_mode = 3
+
+[node name="AuthFormBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CallsignInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/AuthFormBox"]
+layout_mode = 2
+placeholder_text = "Callsign (3-16 chars) o Correo para iniciar sesión"
+
+[node name="EmailInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/AuthFormBox"]
+layout_mode = 2
+placeholder_text = "Correo real (opcional — verifícalo luego = 1 Agente gratis)"
+
+[node name="PasswordInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/AuthFormBox"]
+layout_mode = 2
+placeholder_text = "Contraseña (mín. 6 chars en Nube / 4 en modo local)"
+secret = true
+
+[node name="AuthButtons" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/AuthFormBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnLogin" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/AuthFormBox/AuthButtons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBox_deploy")
+text = "Iniciar Sesión"
+
+[node name="BtnRegister" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/AuthFormBox/AuthButtons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Registrar Cuenta"
+
+[node name="LoggedInCard" type="PanelContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="CardVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AccountNameLabel" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox"]
+modulate = Color(0.32, 0.94, 0.65, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "PEDRO1242"
+
+[node name="AccountLevelBar" type="ProgressBar" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBox_stat_spd")
+value = 40.0
+show_percentage = false
+
+[node name="AccountStatsSummary" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+text = "Resumen de cuenta..."
+autowrap_mode = 3
+
+[node name="MigrateCloudBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="MigrateSep" type="HSeparator" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/MigrateCloudBox"]
+layout_mode = 2
+
+[node name="MigrateTitle" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/MigrateCloudBox"]
+modulate = Color(0.35, 0.9, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "☁ MIGRAR CUENTA LOCAL A SUPABASE (CONSERVA TU PROGRESO)"
+
+[node name="MigrateEmailInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/MigrateCloudBox"]
+layout_mode = 2
+placeholder_text = "Correo real (opcional — verifícalo luego = 1 Agente gratis)"
+
+[node name="MigrateRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/MigrateCloudBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MigratePasswordInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/MigrateCloudBox/MigrateRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Contraseña nube (mín. 6 chars)"
+secret = true
+
+[node name="BtnMigrateCloud" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/MigrateCloudBox/MigrateRow"]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBox_deploy")
+text = "☁ Migrar a la Nube"
+
+[node name="VerifyEmailBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="VerifySep" type="HSeparator" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox"]
+layout_mode = 2
+
+[node name="VerifyTitle" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox"]
+modulate = Color(1, 0.84, 0.3, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "🎁 VERIFICA TU CORREO REAL = 1 AGENTE GRATIS (WRAITH O VOLT)"
+
+[node name="VerifyEmailRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="VerifyEmailInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox/VerifyEmailRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Tu correo real (ej. tu@gmail.com)"
+
+[node name="BtnSendOtp" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox/VerifyEmailRow"]
+custom_minimum_size = Vector2(132, 30)
+layout_mode = 2
+text = "1. Enviar código"
+
+[node name="VerifyOtpRow" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="VerifyOtpInput" type="LineEdit" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox/VerifyOtpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Código de 6 dígitos del correo"
+
+[node name="BtnClaimReward" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox/VerifyEmailBox/VerifyOtpRow"]
+custom_minimum_size = Vector2(158, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBox_deploy")
+text = "2. Verificar y Reclamar"
+
+[node name="EmailVerifiedBadge" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox"]
+visible = false
+modulate = Color(0.35, 0.95, 0.62, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "✓ Correo verificado"
+autowrap_mode = 3
+
+[node name="BtnLogout" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol/LoggedInCard/Margin/CardVBox"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Cerrar Sesión / Cambiar Cuenta"
+
+[node name="SecurityNote" type="Label" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/AuthCol"]
+modulate = Color(0.7, 0.78, 0.86, 0.9)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Seguridad activa: Supabase Auth HTTPS + JWT + Postgres RLS + RPC anti-trampa (con respaldo automático local SHA-256 salado si estás sin internet o en pausa)."
+autowrap_mode = 3
+
+[node name="RankCol" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RankHeader" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnShowRankView" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol/RankHeader"]
+custom_minimum_size = Vector2(124, 30)
+layout_mode = 2
+text = "Ranking Global"
+
+[node name="BtnShowHistoryView" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol/RankHeader"]
+custom_minimum_size = Vector2(124, 30)
+layout_mode = 2
+text = "Historial (10)"
+
+[node name="RankBoardOption" type="OptionButton" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol/RankHeader"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnRefreshRank" type="Button" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol/RankHeader"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+tooltip_text = "Actualizar tabla global desde Supabase"
+text = "↻"
+
+[node name="RankScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RankList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol/RankScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="HistoryScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HistoryList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Perfil y Ranking/ProfileCols/RankCol/HistoryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Novedades" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 6
+
+[node name="NewsCols" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Novedades"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ChangelogCol" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Novedades/NewsCols"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ChangelogHeader" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/ChangelogCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChangelogTitle" type="Label" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/ChangelogCol/ChangelogHeader"]
+modulate = Color(0.32, 0.92, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "NOVEDADES Y PUNTOS DE CONTROL (v1.1.0)"
+
+[node name="BtnRefreshNews" type="Button" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/ChangelogCol/ChangelogHeader"]
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+text = "↻ Actualizar"
+
+[node name="ChangelogPanel" type="PanelContainer" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/ChangelogCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/ChangelogCol/ChangelogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="ChangelogRichText" type="RichTextLabel" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/ChangelogCol/ChangelogPanel/Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Cargando historial de novedades..."
+selection_enabled = true
+
+[node name="RoadmapCol" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Novedades/NewsCols"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RoadmapTitle" type="Label" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/RoadmapCol"]
+modulate = Color(1, 0.78, 0.34, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "RUTA DE MEJORAS (ROADMAP)"
+
+[node name="RoadmapPanel" type="PanelContainer" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/RoadmapCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/RoadmapCol/RoadmapPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="RoadmapRichText" type="RichTextLabel" parent="Margin/RootVBox/Tabs/Novedades/NewsCols/RoadmapCol/RoadmapPanel/Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Cargando hoja de ruta..."
+selection_enabled = true
+
+[node name="Créditos" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 7
+
+[node name="CreditsVBox" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Créditos"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreditsHeader" type="HBoxContainer" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreditsTitle" type="Label" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox/CreditsHeader"]
+modulate = Color(0.32, 0.92, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "CRÉDITOS OFICIALES — EDICIÓN PEDRO PULIDO (+210 LÍNEAS)"
+
+[node name="BtnCreditsAutoScroll" type="Button" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox/CreditsHeader"]
+custom_minimum_size = Vector2(138, 28)
+layout_mode = 2
+text = "⏸ Pausar Scroll"
+
+[node name="BtnCreditsReset" type="Button" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox/CreditsHeader"]
+custom_minimum_size = Vector2(92, 28)
+layout_mode = 2
+text = "↺ Inicio"
+
+[node name="CreditsPanel" type="PanelContainer" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox/CreditsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="CreditsScroll" type="ScrollContainer" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox/CreditsPanel/Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CreditsRichText" type="RichTextLabel" parent="Margin/RootVBox/Tabs/Créditos/CreditsVBox/CreditsPanel/Margin/CreditsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "Cargando créditos..."
+fit_content = true
+scroll_active = false
+
+[node name="FeedbackLabel" type="Label" parent="Margin/RootVBox"]
+modulate = Color(0.85, 0.92, 0.98, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "100 % offline, gratuito y open-source. Inspecciona agentes y armas 3D o crea una sala LAN."

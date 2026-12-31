@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT VANGUARD: ZERO PROTOCOL — Descarga Oficial Gratis (Android &amp; Windows)</title>
+  <meta name="description" content="Hero Shooter Táctico FPS 100 % gratuito y open-source en Godot 4.8. Juega offline con bots, Horda PvE, LAN y Online Global Crossplay entre PC y Android." />
+  <meta name="theme-color" content="#070d18" />
+  <style>
+    :root {
+      --bg: #070d18;
+      --bg-card: rgba(13, 22, 36, 0.88);
+      --bg-card-strong: rgba(16, 28, 46, 0.96);
+      --border: rgba(48, 184, 245, 0.28);
+      --border-strong: rgba(56, 224, 255, 0.65);
+      --cyan: #38e0ff;
+      --cyan-deep: #1289b8;
+      --amber: #ff7a29;
+      --crimson: #ff4757;
+      --emerald: #34f59b;
+      --text: #eef6ff;
+      --muted: #9ab3cc;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Oxygen, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(38, 188, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(255, 118, 38, 0.12), transparent 42%),
+        linear-gradient(180deg, #060b14 0%, #091221 55%, #060a12 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(56, 224, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 224, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 13, 24, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .brand-hex {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--cyan), #0e5a8a);
+      display: grid;
+      place-items: center;
+      color: #06101c;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 0 16px rgba(56, 224, 255, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(14, 26, 44, 0.94), rgba(10, 17, 30, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 42px 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--amber));
+    }
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(56, 224, 255, 0.12);
+      border: 1px solid rgba(56, 224, 255, 0.4);
+      color: var(--cyan);
+    }
+    .pill.amber {
+      background: rgba(255, 122, 41, 0.12);
+      border-color: rgba(255, 122, 41, 0.45);
+      color: #ffab66;
+    }
+    .pill.green {
+      background: rgba(52, 245, 155, 0.12);
+      border-color: rgba(52, 245, 155, 0.42);
+      color: var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.8vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--cyan); }
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.14rem);
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+    }
+    .dl-btn:hover { transform: translateY(-2px); }
+    .dl-btn.android {
+      background: linear-gradient(135deg, #0d7a58, #19a974);
+      border-color: rgba(52, 245, 155, 0.65);
+      box-shadow: 0 10px 28px rgba(25, 169, 116, 0.28);
+    }
+    .dl-btn.windows {
+      background: linear-gradient(135deg, #0d5e8a, #1790c9);
+      border-color: rgba(56, 224, 255, 0.72);
+      box-shadow: 0 10px 28px rgba(23, 144, 201, 0.28);
+    }
+    .dl-title { font-size: 1.05rem; display: block; }
+    .dl-meta { font-size: 0.78rem; font-weight: 600; opacity: 0.88; display: block; margin-top: 2px; }
+    .dl-arrow {
+      font-size: 1.35rem;
+      background: rgba(0, 0, 0, 0.22);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .secondary-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .ghost-btn:hover {
+      background: rgba(56, 224, 255, 0.12);
+      border-color: var(--cyan);
+    }
+    #copyFeedback {
+      font-size: 0.82rem;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    section { margin-top: 48px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text);
+    }
+    h2::before {
+      content: "// ";
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .sec-tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.18s;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .card.aetheris { border-left: 4px solid var(--cyan); }
+    .card.oxide { border-left: 4px solid var(--amber); }
+    .card.zenith { border-left: 4px solid var(--emerald); }
+
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .card.oxide .card-kicker { color: #ff9c54; }
+    .card.zenith .card-kicker { color: var(--emerald); }
+    .card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .stat-line {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #cfe4fa;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .step-list {
+      list-style: none;
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .step-list li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 22px;
+      position: relative;
+    }
+    .step-list li::before {
+      content: "▸";
+      color: var(--cyan);
+      position: absolute;
+      left: 4px;
+      font-weight: 900;
+    }
+    .step-list strong { color: var(--text); }
+
+    .changelog-box {
+      background: var(--bg-card-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .changelog-box ul {
+      margin-top: 12px;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .changelog-box strong { color: var(--text); }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 26px 18px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay"></div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="#">
+        <span class="brand-hex">V</span>
+        <span>VANGUARD // ZERO PROTOCOL</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#descargas">Descargas</a>
+        <a href="#operadores">Operadores</a>
+        <a href="#mapas">Mapas</a>
+        <a href="#instalar">Cómo Instalar</a>
+        <a href="#novedades">Novedades</a>
+        <a href="https://github.com/Pedro1242/ForCM" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="descargas" style="margin-top: 0;">
+      <div class="pill-row">
+        <span class="pill" id="versionPill">VERSIÓN v1.1.0</span>
+        <span class="pill green">100 % GRATIS &amp; OPEN-SOURCE</span>
+        <span class="pill amber">CROSSPLAY PC + ANDROID</span>
+      </div>
+
+      <h1>PROJECT VANGUARD:<br /><span>ZERO PROTOCOL</span></h1>
+      <p class="hero-sub">
+        Hero Shooter táctico FPS en primera persona creado en <strong>Godot 4.8</strong>.
+        Sin microtransacciones ni pay-to-win. Juega <strong>Offline con bots</strong>,
+        <strong>Horda PvE (20 oleadas)</strong>, <strong>LAN Local</strong> o
+        <strong>Multijugador Online Global</strong> con amigos desde celular o PC.
+      </p>
+
+      <div class="download-grid">
+        <a class="dl-btn android" id="btnAndroid" href="https://github.com/Pedro1242/ForCM/releases/latest/download/ProjectVanguard.apk">
+          <div>
+            <span class="dl-title">Descargar para Android (.APK)</span>
+            <span class="dl-meta" id="metaAndroid">arm64-v8a • ~43 MB • Controles táctiles + Hápticos</span>
+          </div>
+          <span class="dl-arrow">↓</span>
+        </a>
+
+        <a class="dl-btn windows" id="btnWindows" href="https://github.com/Pedro1242/ForCM/releases/latest/download/ProjectVanguard.exe">
+          <div>
+            <span class="dl-title">Descargar para Windows (.EXE)</span>
+            <span class="dl-meta" id="metaWindows">64-bit Portable • ~117 MB • 60 FPS Intel UHD</span>
+          </div>
+          <span class="dl-arrow">↓</span>
+        </a>
+      </div>
+
+      <div class="secondary-actions">
+        <a class="ghost-btn" href="https://github.com/Pedro1242/ForCM/releases" target="_blank" rel="noopener">
+          📦 Todas las versiones (Releases)
+        </a>
+        <a class="ghost-btn" href="https://github.com/Pedro1242/ForCM" target="_blank" rel="noopener">
+          💻 Código fuente en GitHub
+        </a>
+        <button class="ghost-btn" id="btnCopyShare" type="button">
+          🔗 Copiar enlace para amigos
+        </button>
+        <span id="copyFeedback"></span>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>CARACTERÍSTICAS PRINCIPALES</h2>
+        <span class="sec-tag">60 FPS INTEL UHD &amp; ANDROID</span>
+      </div>
+      <div class="cards">
+        <article class="card aetheris">
+          <div class="card-kicker">Movilidad Táctica</div>
+          <h3>Wall-Running estilo MCVS</h3>
+          <p>Corre por las paredes en ráfagas tácticas de 2.6 s, encadena saltos pared-a-pared, deslízate por debajo de vigas y flanquea objetivos.</p>
+        </article>
+        <article class="card zenith">
+          <div class="card-kicker">Multijugador $0</div>
+          <h3>LAN Local + Online Global</h3>
+          <p>Crea una sala desde tu PC o celular y juega con amigos en otro país en 1 clic (código VG-XXXX) con selector de equipo Aetheris vs Oxide.</p>
+        </article>
+        <article class="card oxide">
+          <div class="card-kicker">Progresión Justa</div>
+          <h3>0 % Azar • Fusión 3-a-1</h3>
+          <p>Desbloquea agentes por nivel o créditos, fusiona módulos 1–6★ con 100 % éxito, cumple misiones diarias y compite en el Ranking Global.</p>
+        </article>
+        <article class="card aetheris">
+          <div class="card-kicker">Modos de Juego</div>
+          <h3>Control de Zona 4v4 y Horda</h3>
+          <p>Captura el Nodo central con paridad estricta Jugador/Bot, sobrevive 20 oleadas PvE con Titán Oxide cada 5 rondas o practica en Campo de Tiro.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="operadores">
+      <div class="sec-head">
+        <h2>LOS 4 OPERADORES</h2>
+        <span class="sec-tag">AETHERIS VS OXIDE</span>
+      </div>
+      <div class="cards">
+        <article class="card aetheris">
+          <div class="card-kicker">Atacante • Aetheris</div>
+          <h3>VEKTOR</h3>
+          <p>Versátil en media distancia. Su <strong>Visor de Pulso</strong> revela siluetas enemigas a través de muros durante 6 segundos.</p>
+          <div class="stat-line">220 HP • Rifle de Pulso MK-I • Núcleo 105</div>
+        </article>
+        <article class="card aetheris">
+          <div class="card-kicker">Defensor • Aetheris</div>
+          <h3>BASTION</h3>
+          <p>Ancla del objetivo. Despliega un <strong>Domo de Barrera</strong> (550 HP / 9 s) que bloquea disparos rivales y deja pasar fuego aliado.</p>
+          <div class="stat-line">340 HP • LMG Aegis-8 • Núcleo 135</div>
+        </article>
+        <article class="card oxide">
+          <div class="card-kicker">Asesino • Oxide</div>
+          <h3>WRAITH</h3>
+          <p>Flanqueador letal a corta distancia con <strong>Camuflaje Óptico</strong> y melee potenciado justo (tope anti-one-shot de 135 dmg).</p>
+          <div class="stat-line">175 HP • Escopeta Phantom • Núcleo 85</div>
+        </article>
+        <article class="card oxide">
+          <div class="card-kicker">Especialista • Oxide</div>
+          <h3>VOLT</h3>
+          <p>Control táctico de zonas con <strong>Mina de Choque</strong> que ralentiza y silencia habilidades enemigas durante 3 segundos.</p>
+          <div class="stat-line">210 HP • Subfusil Arc-9 • Núcleo 100</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="mapas">
+      <div class="sec-head">
+        <h2>3 MAPAS COMPETITIVOS</h2>
+        <span class="sec-tag">CIELO REALISTA + PBR + 3 CARRILES</span>
+      </div>
+      <div class="cards">
+        <article class="card aetheris">
+          <div class="card-kicker">Mapa 01 • Día Aetheris</div>
+          <h3>Arena Sector 01</h3>
+          <p>Arena equilibrada de 3 carriles con torres limpias de Aetheris al Sur, zona industrial Oxide al Norte, vigas de slide y paneles de wall-run.</p>
+        </article>
+        <article class="card oxide">
+          <div class="card-kicker">Mapa 02 • Atardecer Industrial</div>
+          <h3>Refinería Oxide</h3>
+          <p>Complejo industrial ámbar y carmín con 4 paneles de wall-running (exteriores elevados y reactor central), contenedores y silos.</p>
+        </article>
+        <article class="card zenith">
+          <div class="card-kicker">Mapa 03 • Nuevo en v1.1.0</div>
+          <h3>Azotea Zenith</h3>
+          <p>Azotea de alta altitud estilo skyport con helipuerto central, patio de contenedores, pasillo Este de Wall-Run enfrentado y skyline de vidrio.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <div class="sec-head">
+        <h2>GUÍA RÁPIDA DE INSTALACIÓN Y ONLINE</h2>
+        <span class="sec-tag">LISTO EN 1 MINUTO</span>
+      </div>
+      <div class="steps-grid">
+        <div class="card zenith">
+          <div class="card-kicker">Android (Celular)</div>
+          <h3>Instalar ProjectVanguard.apk</h3>
+          <ul class="step-list">
+            <li>Pulsa <strong>Descargar para Android (.APK)</strong> arriba.</li>
+            <li>Abre el archivo descargado y permite <strong>"Instalar apps desconocidas"</strong> si Android lo solicita.</li>
+            <li>Ajusta el layout táctil (<em>2 Pulgares</em> o <em>4 Dedos Claw</em>), vibración háptica y sensibilidad en el menú de pausa.</li>
+          </ul>
+        </div>
+        <div class="card aetheris">
+          <div class="card-kicker">Windows (PC)</div>
+          <h3>Ejecutar ProjectVanguard.exe</h3>
+          <ul class="step-list">
+            <li>Descarga <strong>ProjectVanguard.exe</strong> (es portable, no requiere instalador).</li>
+            <li>Si Windows SmartScreen muestra aviso por ser open-source sin firma comercial, pulsa <strong>Más información → Ejecutar de todas formas</strong>.</li>
+            <li>Pulsa <strong>F3</strong> para ver FPS en vivo y <strong>Esc</strong> para gráficos (BAJO / MEDIO / ALTO).</li>
+          </ul>
+        </div>
+        <div class="card oxide">
+          <div class="card-kicker">Jugar con Amigos (Online Global)</div>
+          <h3>Colombia ↔ Cualquier País ($0)</h3>
+          <ul class="step-list">
+            <li>Crea o inicia tu cuenta en <strong>Perfil y Ranking</strong> (guarda tu progreso entre PC y Android).</li>
+            <li>El Host entra a la pestaña <strong>Online</strong> y pulsa <strong>Abrir Sala Online</strong> (recibe código <code>VG-XXXX</code>).</li>
+            <li>Tus amigos entran a <strong>Online → Refrescar → Unirse</strong>, eligen equipo (<strong>Aetheris</strong> u <strong>Oxide</strong>) ¡y a jugar!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="novedades">
+      <div class="sec-head">
+        <h2>NOVEDADES DE LA ÚLTIMA VERSIÓN</h2>
+        <span class="sec-tag" id="releaseDateTag">v1.1.0 • ACTUALIZADO</span>
+      </div>
+      <div class="changelog-box">
+        <strong id="releaseHeading">v1.1.0 — Azotea Zenith, Cielo Realista PBR &amp; Wall-Run MCVS</strong>
+        <ul id="releaseNotesList">
+          <li><strong>Nuevo 3.er mapa competitivo "Azotea Zenith":</strong> helipuerto central, patio de contenedores 1:1, viga de slide y pasillo Este dedicado de Wall-Run enfrentado.</li>
+          <li><strong>Cielo con nubes y texturas PBR procedurales:</strong> sol con halo atmosférico, nubes en movimiento, rascacielos iluminados, barreras Jersey, contenedores, cajas militares, barriles, HVAC, antenas y farolas LED.</li>
+          <li><strong>Wall-Running estilo MCVS / BO3:</strong> tránsito táctico de 2.6 s con encadenado pared-a-pared, caída suave de aviso y barra minimalista en HUD.</li>
+          <li><strong>Multijugador LAN + Online Global ($0):</strong> daño PvP y bots corregido en ambos sentidos, Kill Feed con callsigns reales, selector de equipos y medición de ping en ms.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>PROJECT VANGUARD: ZERO PROTOCOL</strong> — Creado por <strong>Pedro Pulido (Pedro1242)</strong> • Open-Source en Godot 4.8.
+      </div>
+      <div>
+        <a href="https://github.com/Pedro1242/ForCM" target="_blank" rel="noopener">Repositorio GitHub</a> •
+        <a href="https://github.com/Pedro1242/ForCM/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const REPO = "Pedro1242/ForCM";
+      const copyBtn = document.getElementById("btnCopyShare");
+      const copyFb = document.getElementById("copyFeedback");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const url = window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              copyFb.textContent = "✓ Enlace copiado — compártelo con tus amigos";
+              setTimeout(function () { copyFb.textContent = ""; }, 3500);
+            });
+          } else {
+            copyFb.textContent = url;
+          }
+        });
+      }
+
+      fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel || !rel.tag_name) return;
+          const pill = document.getElementById("versionPill");
+          if (pill) pill.textContent = "VERSIÓN " + rel.tag_name;
+          const dateTag = document.getElementById("releaseDateTag");
+          if (dateTag && rel.published_at) {
+            dateTag.textContent = rel.tag_name + " • " + rel.published_at.slice(0, 10);
+          }
+          const heading = document.getElementById("releaseHeading");
+          if (heading && rel.name) heading.textContent = rel.name;
+
+          if (Array.isArray(rel.assets)) {
+            rel.assets.forEach(function (a) {
+              const mb = (a.size / (1024 * 1024)).toFixed(1) + " MB";
+              const dls = a.download_count ? " • " + a.download_count + " descargas" : "";
+              if (a.name.toLowerCase().endsWith(".apk")) {
+                document.getElementById("btnAndroid").href = a.browser_download_url;
+                document.getElementById("metaAndroid").textContent = "arm64-v8a • " + mb + dls;
+              } else if (a.name.toLowerCase().endsWith(".exe")) {
+                document.getElementById("btnWindows").href = a.browser_download_url;
+                document.getElementById("metaWindows").textContent = "64-bit Portable • " + mb + dls;
+              }
+            });
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

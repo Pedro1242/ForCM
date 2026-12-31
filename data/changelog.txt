@@ -1,0 +1,140 @@
+[v1.1.0 — 2026-12-31] REDISEÑO VISUAL REALISTA, CIELO CON NUBES, NUEVO MAPA "AZOTEA ZENITH" Y WALL-RUN MCVS
+• Punto de control: CKPT-110 (6 agentes paralelos: Cielo/PBR, Props 3D, Wall-Run MCVS, Azotea Zenith, Upgrade Sector 01/02 e Integración UI)
+• [NUEVO MAPA 3] 'Azotea Zenith' (arena_sector_03.tscn): azotea competitiva de 3 carriles con helipuerto central, patio de contenedores con colisión 1:1, viga de slide, pasillo Este dedicado de Wall-Run enfrentado, rascacielos de vidrio iluminados y selector en Despliegue, LAN Local y Online Global.
+• [CIELO Y REALISMO PBR] Nuevo shader de cielo con sol, halo atmosférico y nubes en movimiento (realistic_sky.gdshader) + biblioteca de 14 materiales PBR procedurales cacheados (asfalto, concreto, metal, óxido, contenedores, franjas de peligro, fachadas iluminadas y paneles Wall-Run >>>) + props modulares MultiMesh (barreras Jersey, contenedores, cajas militares, barriles, HVAC, antenas y farolas LED con 0 luces dinámicas extra).
+• [UPGRADE MAPAS 1 Y 2] Arena Sector 01 (día despejado) y Refinería Oxide (atardecer industrial) actualizados con cielo realista, texturas PBR, skyline de rascacielos iluminados y props tácticos manteniendo 60 FPS en Intel UHD y Android.
+• [WALL-RUNNING ESTILO MCVS / BO3] Tránsito táctico corto de 2.6 s con gravedad casi nula al inicio y caída suave de aviso en los últimos 0.55 s, encadenado pared-a-pared (Wall A -> Wall B), rayos laterales ampliados (0.95 m), vibración háptica móvil y medidor minimalista de Wall-Run en el HUD (solo visible al correr en pared).
+
+[v1.0.0 — 2026-12-31] FASE 5 COMPLETA (18/18 ROADMAP) + HOTFIX CRÍTICO DAÑO PvP Y BOTS MULTIJUGADOR
+• Punto de control: CKPT-100 (Hoja de ruta 100 % completada: Fases 1–5 + Multijugador LAN y Online Global)
+• [HOTFIX PvP / BOTS] Corregido el fallo crítico que volvía invencibles a jugadores rivales y bots aliados en multijugador (LAN y Online): el temporizador de protección de spawn quedaba congelado en 1.5 s en nodos remotos y bloqueaba el reenvío de impactos (p_dmg / b_dmg / RPC) antes de salir a la red. Ahora el daño PvP, daño de clientes a bots, daño de bots a clientes, colisiones al morir, Kill Feed con callsigns reales y recompensa de baja remota funcionan en ambos sentidos.
+• [P5-01] Vibración háptica opcional para Android (disparo, headshot, baja confirmada, habilidades y botones táctiles) + control deslizable de Zona Muerta del joystick flotante en el menú de pausa (Esc).
+• [P5-02] Botón 'Copiar IP' en 1 clic en la pestaña LAN Local + medición de ping/latencia real en ms (RTT ENet y WebSocket Phoenix) visible en el encabezado de sala LAN y Online.
+• [P5-03] Auditoría automatizada pre-release en docs/PERF_AUDIT.md: 0 claves secretas en el repositorio, 0 asignaciones dinámicas en bucles de combate, Forward Mobile activo y presupuesto de luces validado en todos los mapas.
+
+[v0.9.0 — 2026-12-30] MULTIJUGADOR ONLINE GLOBAL NATIVO ($0 • CELULAR O PC HOST)
+• Punto de control: CKPT-090 (Transporte dual separado: LAN Local ENet + Online Global Supabase Realtime)
+• Nueva pestaña dedicada 'Online' (totalmente separada de 'LAN Local' para que jamás choquen): crea una sala global desde tu PC o celular Android (POCO F8 Pro), comparte el código VG-XXXX con botón Copiar o deja que amigos desde cualquier país se unan en 1 clic desde la lista global de salas activas.
+• Arquitectura Listen Server estilo MC3/MC4 100 % nativa en Godot 4.8 (WebSocketPeer + HTTPRequest sobre Supabase Realtime Broadcast + tabla Postgres public.online_rooms con RLS estricto y RPC upsert_online_room): $0 de costo, sin tarjetas ni programas externos.
+• Sincronización Online en tiempo real de jugadores (poses, disparos 3D con trazadores, daño PvP), bots en lote compacto (b_batch), selector de equipo Aetheris/Oxide, intro aérea de 20 s, marcador, kill feed, radio [ESCUADRA] y fin de partida.
+
+[v0.8.0 — 2026-12-30] FASE 4 COMPLETA — NUEVO MAPA "REFINERÍA OXIDE" + SECTOR 01 + CAMPO DE TIRO DPS
+• Punto de control: CKPT-080 (Fase 4 100 % completada: P4-01 + P4-02 + P4-03)
+• [P4-01] Pulido táctico de Arena Sector 01 con costillas luminosas en los paneles de wall-running y líneas guía de convergencia hacia el nodo central (0 draw calls extra).
+• [P4-02] Nuevo segundo mapa jugable: 'Refinería Oxide' (arena_sector_02.tscn) con atmósfera industrial ámbar/carmín, 4 superficies de wall-run (2 exteriores elevadas + 2 de reactor), coberturas asimétricas, NavigationMesh, recorrido cinemático de 20 s y selector de mapa en Despliegue y Sala LAN (sincronizado por ENet).
+• [P4-03] Panel táctico en tiempo real en Campo de Tiro (test_arena.tscn) con DPS live/máximo, precisión %, headshots, daño total y reinicio instantáneo de dianas con [F7].
+
+[v0.7.1 — 2026-12-30] HOTFIX PRECISIÓN DE MIRA EN ANDROID (NOTCH / SAFE AREA)
+• Punto de control: CKPT-071
+• Corregido desfase horizontal de la retícula en teléfonos Android con cámara perforada (notch): CrosshairCenter ahora cuelga directo de Root (centro exacto 50 %/50 % de la cámara 3D) en lugar de SafeRoot, logrando alineación milimétrica en disparo de cadera y ADS mientras las tarjetas de bordes siguen respetando el Safe Area.
+
+[v0.7.0 — 2026-12-30] FASE 3 COMPLETA — MISIONES DIARIAS, HITOS DE MAESTRÍA E HISTORIAL
+• Punto de control: CKPT-070 (Fase 3 100 % completada: P3-01 + P3-02 + P3-03)
+• [P3-01] Misiones Diarias deterministas por fecha (3 contratos diarios justos con recompensas de Créditos y Chatarra) visibles en el Lobby y sincronizadas con Supabase.
+• [P3-02] Tarjetas visuales de Maestría por Operador con barras de progreso, insignias (★ / ★★ / ★★★) y 12 títulos equipables (mostrados en la barra superior y tarjeta de Perfil) con sincronización en la nube.
+• [P3-03] Historial de las últimas 10 partidas (modo, agente, mapa, resultado, bajas, puntuación y fecha) accesible con 1 clic en la pestaña Perfil y Ranking (selector Ranking Global / Historial).
+
+[v0.6.3-p204 — 2026-12-30] [P2-04] BALANCE DE NÚCLEO POR ROL Y TELEMETRÍA EN RESUMEN
+• Punto de control: CKPT-P2-04
+• Equilibrada la recarga pasiva y por daño de Energía de Núcleo según rol (Wraith más ágil: coste 85, +3.4/s, +9.5/100 dmg; Vektor/Volt equilibrados: coste 105/100, +2.8/2.9/s, +8.0/100 dmg; Bastion más costoso con mayor impacto: coste 135, +2.4/s, +6.5/100 dmg y Domo de 550 HP / 9 s) con paridad estricta Jugador/Bot.
+• Creada la escena reutilizable match_summary_overlay.tscn e integrada en match_bootstrap.tscn con tarjetas de telemetría de partida: Precisión % (impactos/disparos), Headshots y Daño Total.
+• Archivos: ability_data.gd, data/abilities/*.tres, ability_component.gd, weapon_component.gd, player_controller.gd, bot_controller.gd, main_menu_controller.gd, match_summary_overlay.tscn/.gd, match_bootstrap.tscn, match_manager.gd.
+
+[v0.6.5 — 2026-12-30] SELECTOR DE EQUIPOS EN SALA LAN + SPAWNS Y BOTS 4v4 EXACTOS
+• Punto de control: CKPT-065
+• Nuevo selector de equipo en la pestaña Multijugador (● AETHERIS / ● OXIDE) sincronizado por RPC autoritativo para Host y Clientes (máx. 4 por bando; cooperativo automático en Horda PvE).
+• Los jugadores que se unen a la sala LAN ahora inician juntos por defecto en Aetheris (compañeros en el mismo lado del mapa) y pueden cambiarse a Oxide en 1 clic si quieren enfrentarse.
+• Corregida la orientación de spawn del equipo Oxide (180° mirando hacia el centro del mapa) y el conteo exacto de bots 4v4 en match_manager.gd según los humanos de cada bando.
+
+[v0.6.4 — 2026-12-30] AISLAMIENTO ESTRICTO DE CUENTAS NUEVAS (SEGURIDAD)
+• Punto de control: CKPT-064
+• Corregido bug crítico en auth_profile_service.gd: al registrar una cuenta nueva en el mismo dispositivo, ya NO hereda el perfil invitado ni el progreso de otro usuario previo; toda cuenta nueva arranca limpia en Nivel 1 (600 Créditos, 2 agentes) y la migración local solo ocurre al pulsar explícitamente 'Migrar a la Nube' para ese mismo Callsign.
+
+[v0.6.3 — 2026-12-30] PULIDO VISUAL HUD ANDROID + COMPILACIÓN AUTOMÁTICA APK
+• Punto de control: CKPT-063 (Incluye P1-01 a P2-03 + pulido HUD móvil)
+• Reubicado el botón táctil de Recarga (↻) en el hueco libre entre la tarjeta de Núcleo y el contador de munición, eliminando el solapamiento con la barra [COMANDO].
+• Ocultada automáticamente la tecla [Q] de teclado en la tarjeta de Núcleo cuando juegas en modo táctil Android.
+• Añadido contorno oscuro nítido a ✦ BAJA CONFIRMADA, Hitmarkers y etiquetas táctiles (NÚCLEO / SPRINT) para máxima legibilidad sobre fondos claros o zonas rojas.
+• Configurada recompilación automática de ProjectVanguard.apk en ambos agentes (4h y 10m) + acceso directo COMPILAR_TODO.bat.
+
+[v0.6.2-p203 — 2026-12-30] [P2-03] MODIFICADORES DE OLEADA EN MODO HORDA PvE
+• Punto de control: CKPT-P2-03
+• Rotación de modificadores en las oleadas 1–20 de Modo Horda: Escuadrón Mixto, Asalto Rápido (flanqueadores Wraith/Volt con +1 hostil), Escuadrón Blindado (vanguardia pesada Bastion) y Oleadas de Jefe (Titán Oxide cada 5 rondas) con paridad estricta de recursos .tres.
+• Anuncios claros en el HUD y marcador superior ([RÁPIDO], [BLINDADO], [JEFE]), aviso previo en pausa táctica (SIG: ...) y avisos de Comando LATAM sincronizados por ENet.
+• Recompensa extra de Créditos y Chatarra al superar oleadas con modificador (+35/+8 en Asalto Rápido, +45/+10 en Blindado, +90/+20 en Jefe) reflejada en el banner de pausa y el resumen final.
+• Archivos: scripts/systems/match_manager.gd, scripts/systems/save_manager.gd, scripts/systems/audio_manager.gd.
+
+[v0.6.2-p202 — 2026-12-30] [P2-02] EVASIÓN DE FUEGO Y COBERTURA LIGERA EN BOTS
+• Punto de control: CKPT-P2-02
+• Detección de daño continuo en bots (racha de impactos o daño acumulado en ventana de 1.15 s) que activa evasión táctica con enfriamiento para evitar movimientos erráticos.
+• Búsqueda de cobertura ligera cercana mediante raycasts y consultas NavigationMesh preasignadas (0 asignaciones de memoria en combate y respeto al time-slicing de 0.20 s).
+• Strafe lateral y repliegue a cobertura por rol (Bastion sostiene la zona, Wraith puede activar Camuflaje Óptico defensivo, Vektor y Volt buscan cobertura o strafe diagonal) respetando estrictamente la velocidad base de OperatorData.
+• Archivos: scripts/ai/bot_role_fsm.gd, scripts/ai/bot_controller.gd.
+
+[v0.6.2-p201 — 2026-12-30] [P2-01] LLAMADAS TÁCTICAS Y ROLES DIFERENCIADOS EN BOTS
+• Punto de control: CKPT-P2-01
+• Toma de decisiones diferenciada por rol respetando el time-slicing (0.20 s): Bastion defiende el interior de la zona y planta Domo de Barrera al bajar de 60 % de vida; Wraith flanquea por carriles laterales; Volt coloca Minas de Choque en los accesos de la zona; Vektor cubre ángulos medios y activa Visor de Pulso al perder línea de visión.
+• Llamadas tácticas de radio de escuadra ([ESCUADRA]) sincronizadas por autoridad ENet (rpc_push_tactical_callout) reutilizando AnnouncerSubtitlePanel sin interrumpir avisos oficiales de [COMANDO] ni asignar nodos en combate.
+• Archivos: scripts/ai/bot_role_fsm.gd, scripts/ai/bot_controller.gd, scripts/abilities/barrier_dome.gd, scripts/abilities/shock_mine.gd, scripts/systems/ability_component.gd, scripts/ui/hud_controller.gd, scripts/systems/match_manager.gd, scripts/maps/test_arena_controller.gd.
+
+[v0.6.2-p105 — 2026-12-30] [P1-05] MINI-BRÚJULA TÁCTICA SUPERIOR LIGERA
+• Punto de control: CKPT-P1-05
+• Nueva barra de brújula minimalista dibujada íntegramente en _draw() de un único Control (scripts/ui/tactical_compass.gd) debajo del marcador superior en hud.tscn (0 TextureRects, 0 asignaciones en combate e inactiva en --headless).
+• Muestra rumbos cardinales N / E / S / O, intercardinales (NE / SE / SO / NO) y marcas cada 15° con desvanecimiento suave en bordes.
+• Marcador dinámico de dirección hacia la Zona / Objetivo con tinte reactivo al control de la zona (Aetheris, Oxide, Disputada u Horda) y flecha lateral cuando el objetivo queda fuera del arco frontal.
+• Archivos: scripts/ui/tactical_compass.gd, scenes/ui/hud.tscn, scripts/ui/hud_controller.gd, scripts/systems/match_manager.gd, scripts/maps/test_arena_controller.gd.
+
+[v0.6.2-p104 — 2026-12-30] [P1-04] PULIDO DEL GOLPE CUERPO A CUERPO (MELEE) Y SIGILO DE WRAITH
+• Punto de control: CKPT-P1-04
+• Animación procedural en 3 fases (preparación, empuje diagonal y recuperación) + rebote seco al impactar en weapon_view_model.gd, con sacudida direccional de cámara en player_controller.gd.
+• Nuevo SFX metálico multicapa de impacto cuerpo a cuerpo (normal y potenciado en sigilo) en AudioManager + chispas vía VfxPool (0 asignaciones en combate y paridad Jugador/Bot).
+• Confirmación clara del golpe potenciado en sigilo de Wraith (tajo cian/dorado en retícula, hitmarker SIGILO y banner superior) manteniendo el tope anti-one-shot de 135 dmg.
+• Archivos: scripts/systems/weapon_component.gd, scripts/player/weapon_view_model.gd, scripts/player/player_controller.gd, scripts/ai/bot_controller.gd, scripts/systems/audio_manager.gd, scripts/ui/reticle_feedback.gd, scripts/ui/hud_controller.gd, scenes/ui/hud.tscn.
+
+[v0.6.2-p103 — 2026-12-30] [P1-03] INDICADOR TÁCTICO DE RECARGA BAJA Y MUNICIÓN CRÍTICA
+• Punto de control: CKPT-P1-03
+• Cuando el cargador baja de <= 25 %, el contador e icono de munición se tintan en ámbar (y rojo crítico en 0) y aparece el aviso sutil [R] RECARGAR bajo la retícula (oculto automáticamente en controles táctiles).
+• Al intentar disparar con el cargador vacío se reproduce un clic mecánico seco usando el pool fijo de SFX de AudioManager (0 asignaciones nuevas).
+• Archivos: scenes/ui/hud.tscn, scripts/ui/hud_controller.gd, scripts/player/player_controller.gd, scripts/systems/audio_manager.gd.
+
+[v0.6.2 — 2026-12-30] HOTFIX LOGIN MULTIPLATAFORMA CON CORREO (ANDROID/PC)
+• Punto de control: CKPT-062
+• Corregido inicio de sesión desde un segundo dispositivo (ej. Android nuevo): ahora el botón 'Iniciar Sesión' lee también el campo 'Correo' además del Callsign, evitando el error de credenciales en cuentas registradas con correo real.
+
+[v0.6.1 — 2026-12-30] EXPORTACIÓN ANDROID + NOVEDADES Y CRÉDITOS
+• Punto de control: CKPT-061 (Android APK Ready + Lobby Novedades/Créditos)
+• Arreglos críticos para Android:
+  - Separado disparo/ADS táctil de la emulación de ratón en player_controller.gd (0 disparos accidentales).
+  - Botón/gesto Atrás de Android conectado a Pausa (pause_settings_menu.gd).
+  - Orientación horizontal automática sensor_landscape en project.godot.
+  - Texturas reimportadas en ETC2/ASTC + iconos oficiales launcher 192x192 y adaptativos 432x432.
+• Nueva pestaña Novedades en el Lobby para rastrear cada cambio y saber dónde retomar si algo falla.
+• Nueva pestaña Créditos con +220 líneas de equipo técnico (edición Pedro Pulido).
+
+[v0.6.0 — 2026-12-30] MILESTONE 6A + 6B — UI SCI-FI Y CONTROLES TÁCTILES
+• Punto de control: CKPT-060 (Compilación Windows ProjectVanguard.exe OK)
+• Rediseño completo Tactical Sci-Fi del Lobby y HUD (vanguard_theme.tres + 27 iconos SVG).
+• Silueta Fresnel 3D a través de muros para Visor de Pulso (solo en enemigos).
+• Controles táctiles competitivos multitáctil por índice de dedo (2 Pulgares + 4 Dedos Claw, Drag-to-Aim, Sprint Lock, Auto-Disparo opcional y editor drag-and-drop).
+• Integración Supabase HTTPS + RLS + RPC anti-trampa + migración local-a-nube + premio por correo verificado.
+
+[v0.5.0 — 2026-12-30] MILESTONE 5 — GAME FEEL, AUDIO, RIG 3D Y CINEMÁTICA
+• Punto de control: CKPT-050
+• Animaciones procedurales de arma (sway, bob, slide/wall-run tilt, retroceso y recarga).
+• AudioManager con pool 3D, música dinámica (lobby/combat/boss/victory/defeat) y pausa sincronizada.
+• Contenedores listos para modelos .glb / Mixamo + cámara intro de 20 s + caída y respawn competitivo de 5 s.
+
+[v0.4.0 — 2026-12-30] MILESTONE 3 + 4 — MODOS, PROGRESIÓN Y LAN ENet
+• Punto de control: CKPT-040
+• Control de Zona 4v4 + Modo Horda PvE (20 oleadas con jefe cada 5 rondas).
+• Progresión justa offline/nube: créditos, chatarra, Forja 3-a-1 garantizada y Maestría.
+• Base multijugador LAN con ENetMultiplayerPeer + autodescubrimiento UDP + Dockerfile --headless.
+
+[v0.2.0 — 2026-12-30] MILESTONE 1 + 2 — MOVIMIENTO, 4 OPERADORES Y BOTS
+• Punto de control: CKPT-020
+• Controlador FPS fluido (sprint, coyote/buffer jump, slide, wall-run automático) a 60 FPS en Intel UHD.
+• 4 Operadores con paridad estricta Jugador/Bot: Vektor, Bastion, Wraith y Volt.
+• Barra de vida unificada y Object Pooling (0 new()/queue_free() en combate).
+
+=== ACTUALIZACIONES AUTOMÁTICAS DEL BOT ===
+(Cada mejora que aplique el bot se añadirá aquí arriba con su ID de tarea [P1-01], fecha y archivos modificados.)

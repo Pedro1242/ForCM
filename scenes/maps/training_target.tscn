@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/training_target.gd" id="1_target"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.8, 1.4, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(0.8, 1.4, 0.45)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.24
+height = 0.48
+
+[node name="TrainingTarget" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_target")
+
+[node name="BodyCollider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_body")
+
+[node name="HeadArea" type="Area3D" parent="." groups=["head_hurtbox"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="HeadCollider" type="CollisionShape3D" parent="HeadArea"]
+shape = SubResource("SphereShape3D_head")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="HeadArea"]
+mesh = SubResource("SphereMesh_head")

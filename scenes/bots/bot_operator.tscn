@@ -1,0 +1,170 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/bot_controller.gd" id="1_bot"]
+[ext_resource type="Resource" path="res://data/operators/vektor.tres" id="2_op"]
+[ext_resource type="Script" path="res://scripts/systems/character_visual_rig.gd" id="3_rig"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_bot"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape_head"]
+radius = 0.24
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp"]
+size = Vector3(0.9, 0.08, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hp"]
+shading_mode = 0
+billboard_mode = 1
+billboard_keep_scale = true
+albedo_color = Color(1, 0.42, 0.22, 0.95)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.34
+height = 1.28
+radial_segments = 12
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.21
+height = 0.42
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+size = Vector3(0.32, 0.09, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gun"]
+size = Vector3(0.09, 0.11, 0.56)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gun"]
+albedo_color = Color(0.14, 0.16, 0.2, 1)
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_reveal"]
+radius = 0.42
+height = 1.86
+radial_segments = 10
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="Mat_reveal"]
+transparency = 1
+shading_mode = 0
+no_depth_test = true
+albedo_color = Color(1, 0.28, 0.22, 0.42)
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_Idle"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_Run"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_Sprint"]
+animation = &"Sprint"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_Jump"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_Slide"]
+animation = &"Slide"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_Fire"]
+animation = &"Fire"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_Death"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimSM_bot"]
+states/Death/node = SubResource("Anim_Death")
+states/Death/position = Vector2(540, 220)
+states/Fire/node = SubResource("Anim_Fire")
+states/Fire/position = Vector2(540, 110)
+states/Idle/node = SubResource("Anim_Idle")
+states/Idle/position = Vector2(220, 110)
+states/Jump/node = SubResource("Anim_Jump")
+states/Jump/position = Vector2(380, 220)
+states/Run/node = SubResource("Anim_Run")
+states/Run/position = Vector2(380, 40)
+states/Slide/node = SubResource("Anim_Slide")
+states/Slide/position = Vector2(220, 220)
+states/Sprint/node = SubResource("Anim_Sprint")
+states/Sprint/position = Vector2(540, 40)
+
+[node name="BotOperator" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 15
+script = ExtResource("1_bot")
+operator_data = ExtResource("2_op")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape_bot")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.8
+target_desired_distance = 1.1
+avoidance_enabled = false
+
+[node name="HeadArea" type="Area3D" parent="." groups=["head_hurtbox"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="HeadCollider" type="CollisionShape3D" parent="HeadArea"]
+shape = SubResource("SphereShape_head")
+
+[node name="HpBarPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.04, 0)
+
+[node name="HpBarFill" type="MeshInstance3D" parent="HpBarPivot"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_hp")
+surface_material_override/0 = SubResource("Mat_hp")
+
+[node name="CharacterVisualRig" type="Node3D" parent="."]
+script = ExtResource("3_rig")
+
+[node name="CharacterMeshAnchor" type="Node3D" parent="CharacterVisualRig"]
+
+[node name="PlaceholderRig" type="Node3D" parent="CharacterVisualRig/CharacterMeshAnchor"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="CharacterVisualRig/CharacterMeshAnchor/PlaceholderRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="CharacterVisualRig/CharacterMeshAnchor/PlaceholderRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="VisorMesh" type="MeshInstance3D" parent="CharacterVisualRig/CharacterMeshAnchor/PlaceholderRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, -0.17)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_visor")
+
+[node name="ImportedModelSlot" type="Node3D" parent="CharacterVisualRig/CharacterMeshAnchor"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="WeaponSocket" type="Node3D" parent="CharacterVisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.05, -0.35)
+
+[node name="PlaceholderGun" type="MeshInstance3D" parent="CharacterVisualRig/WeaponSocket"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_gun")
+surface_material_override/0 = SubResource("Mat_gun")
+
+[node name="ImportedWeaponSlot" type="Node3D" parent="CharacterVisualRig/WeaponSocket"]
+
+[node name="MuzzlePoint" type="Marker3D" parent="CharacterVisualRig/WeaponSocket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.32)
+
+[node name="RevealMarker" type="MeshInstance3D" parent="CharacterVisualRig"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_reveal")
+surface_material_override/0 = SubResource("Mat_reveal")
+
+[node name="AnimationTree" type="AnimationTree" parent="CharacterVisualRig"]
+active = false
+tree_root = SubResource("AnimSM_bot")

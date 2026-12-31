@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_touch"]
+[ext_resource type="Theme" path="res://assets/ui/vanguard_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_editbar"]
+bg_color = Color(0.04, 0.075, 0.13, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.26, 0.88, 1, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TouchControlsLayer" type="CanvasLayer"]
+process_mode = 3
+layer = 15
+script = ExtResource("1_touch")
+
+[node name="TouchCanvas" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EditBar" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 12.0
+offset_right = 280.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBox_editbar")
+
+[node name="Margin" type="MarginContainer" parent="EditBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="Row" type="HBoxContainer" parent="EditBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="HintLabel" type="Label" parent="EditBar/Margin/Row"]
+modulate = Color(0.35, 0.92, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Arrastra los botones para acomodarlos:"
+
+[node name="BtnSaveLayout" type="Button" parent="EditBar/Margin/Row"]
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+text = "Guardar"
+
+[node name="BtnResetLayout" type="Button" parent="EditBar/Margin/Row"]
+custom_minimum_size = Vector2(98, 30)
+layout_mode = 2
+text = "Restablecer"
+
+[node name="BtnCancelLayout" type="Button" parent="EditBar/Margin/Row"]
+custom_minimum_size = Vector2(82, 30)
+layout_mode = 2
+text = "Salir"

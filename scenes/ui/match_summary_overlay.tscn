@@ -1,0 +1,190 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/match_summary_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/vanguard_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_summary"]
+bg_color = Color(0.06, 0.09, 0.14, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.78, 0.98, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_telemetry"]
+bg_color = Color(0.04, 0.06, 0.10, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.78, 0.98, 0.35)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SummaryLayer" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+visible = false
+script = ExtResource("1_script")
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.02, 0.04, 0.08, 0.78)
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/Center"]
+custom_minimum_size = Vector2(580, 410)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_summary")
+
+[node name="Margin" type="MarginContainer" parent="Overlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Overlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "VICTORIA DE OPERACIÓN"
+horizontal_alignment = 1
+
+[node name="TelemetryPanel" type="PanelContainer" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_telemetry")
+
+[node name="TelemetryMargin" type="MarginContainer" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="TelemetryGrid" type="GridContainer" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 4
+columns = 3
+
+[node name="AccuracyBox" type="VBoxContainer" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="AccuracyTitle" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/AccuracyBox"]
+modulate = Color(0.58, 0.85, 0.98, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "PRECISIÓN"
+horizontal_alignment = 1
+
+[node name="AccuracyValue" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/AccuracyBox"]
+modulate = Color(0.32, 0.95, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0.0%"
+horizontal_alignment = 1
+
+[node name="AccuracySub" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/AccuracyBox"]
+modulate = Color(0.72, 0.82, 0.92, 0.9)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "0 / 0 impact."
+horizontal_alignment = 1
+
+[node name="HeadshotsBox" type="VBoxContainer" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="HeadshotsTitle" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/HeadshotsBox"]
+modulate = Color(1, 0.84, 0.42, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "HEADSHOTS"
+horizontal_alignment = 1
+
+[node name="HeadshotsValue" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/HeadshotsBox"]
+modulate = Color(1, 0.86, 0.25, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 1
+
+[node name="HeadshotsSub" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/HeadshotsBox"]
+modulate = Color(0.72, 0.82, 0.92, 0.9)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Sin disparos"
+horizontal_alignment = 1
+
+[node name="DamageBox" type="VBoxContainer" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="DamageTitle" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/DamageBox"]
+modulate = Color(1, 0.62, 0.48, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "DAÑO TOTAL"
+horizontal_alignment = 1
+
+[node name="DamageValue" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/DamageBox"]
+modulate = Color(1, 0.72, 0.44, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 1
+
+[node name="DamageSub" type="Label" parent="Overlay/Center/Panel/Margin/VBox/TelemetryPanel/TelemetryMargin/TelemetryGrid/DamageBox"]
+modulate = Color(0.72, 0.82, 0.92, 0.9)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Daño infligido"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Resumen de partida..."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnReplay" type="Button" parent="Overlay/Center/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+text = "Jugar de nuevo"
+
+[node name="BtnLobby" type="Button" parent="Overlay/Center/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+text = "Volver al Lobby"

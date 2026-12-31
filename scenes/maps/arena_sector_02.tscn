@@ -1,0 +1,445 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/arena_sector_02_visuals.gd" id="1_vis02"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_sector02"]
+sky_top_color = Color(0.14, 0.1, 0.12, 1)
+sky_horizon_color = Color(0.56, 0.34, 0.21, 1)
+ground_bottom_color = Color(0.09, 0.08, 0.08, 1)
+ground_horizon_color = Color(0.32, 0.22, 0.16, 1)
+
+[sub_resource type="Sky" id="Sky_sector02"]
+sky_material = SubResource("SkyMat_sector02")
+
+[sub_resource type="Environment" id="Env_sector02"]
+background_mode = 2
+sky = SubResource("Sky_sector02")
+ambient_light_source = 3
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.42, 0.26, 0.18, 1)
+fog_density = 0.006
+fog_aerial_perspective = 0.45
+
+[sub_resource type="NavigationMesh" id="NavMesh_sector02"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 1.75
+agent_radius = 0.5
+agent_max_climb = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor02"]
+size = Vector3(60, 1, 70)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor02"]
+size = Vector3(60, 1, 70)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor02"]
+albedo_color = Color(0.14, 0.13, 0.14, 1)
+metallic = 0.22
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="Mat_oxide_wall"]
+albedo_color = Color(0.22, 0.18, 0.17, 1)
+metallic = 0.48
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="Mat_aeth_entry"]
+albedo_color = Color(0.76, 0.84, 0.92, 1)
+metallic = 0.26
+roughness = 0.36
+
+[sub_resource type="StandardMaterial3D" id="Mat_rust_steel"]
+albedo_color = Color(0.32, 0.23, 0.18, 1)
+metallic = 0.42
+roughness = 0.58
+
+[sub_resource type="StandardMaterial3D" id="Mat_wallrun_amber"]
+albedo_color = Color(0.95, 0.46, 0.14, 1)
+metallic = 0.35
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.92, 0.38, 0.1, 1)
+emission_energy_multiplier = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_wallrun_crimson"]
+albedo_color = Color(0.92, 0.22, 0.2, 1)
+metallic = 0.32
+roughness = 0.26
+emission_enabled = true
+emission = Color(0.88, 0.18, 0.16, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape_perim_z02"]
+size = Vector3(60, 6.4, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_perim_z02"]
+size = Vector3(60, 6.4, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_perim_x02"]
+size = Vector3(1.2, 6.4, 70)
+
+[sub_resource type="BoxMesh" id="BoxMesh_perim_x02"]
+size = Vector3(1.2, 6.4, 70)
+
+[sub_resource type="BoxShape3D" id="BoxShape_core_wall"]
+size = Vector3(1.6, 3.8, 12.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_core_wall"]
+size = Vector3(1.6, 3.8, 12.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_outer_wr"]
+size = Vector3(0.6, 4.4, 20.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_outer_wr"]
+size = Vector3(0.6, 4.4, 20.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_cover_wide"]
+size = Vector3(5.2, 2.1, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover_wide"]
+size = Vector3(5.2, 2.1, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_cover_bunker"]
+size = Vector3(4.6, 2.1, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover_bunker"]
+size = Vector3(4.6, 2.1, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_flank_tank"]
+size = Vector3(3.8, 2.4, 4.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_flank_tank"]
+size = Vector3(3.8, 2.4, 4.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_base_shield02"]
+size = Vector3(6.4, 2.7, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base_shield02"]
+size = Vector3(6.4, 2.7, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_pipe_beam"]
+size = Vector3(6.8, 1.3, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pipe_beam"]
+size = Vector3(6.8, 1.3, 1.2)
+
+[sub_resource type="CylinderShape3D" id="CylShape_obj02"]
+height = 3.0
+radius = 5.0
+
+[sub_resource type="CylinderMesh" id="CylMesh_obj02"]
+top_radius = 5.0
+bottom_radius = 5.0
+height = 0.08
+radial_segments = 28
+
+[sub_resource type="StandardMaterial3D" id="Mat_obj_zone02"]
+transparency = 1
+albedo_color = Color(1, 0.52, 0.18, 0.3)
+emission_enabled = true
+emission = Color(1, 0.48, 0.16, 1)
+emission_energy_multiplier = 0.85
+
+[node name="ArenaSector02" type="Node3D"]
+script = ExtResource("1_vis02")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_sector02")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 24, 0)
+light_color = Color(1, 0.88, 0.76, 1)
+light_energy = 1.05
+shadow_enabled = true
+
+[node name="ArenaNavRegion" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_sector02")
+
+[node name="Floor" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/Floor"]
+shape = SubResource("BoxShape_floor02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/Floor"]
+mesh = SubResource("BoxMesh_floor02")
+surface_material_override/0 = SubResource("Mat_floor02")
+
+[node name="WallNorthOxide" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -35)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallNorthOxide"]
+shape = SubResource("BoxShape_perim_z02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallNorthOxide"]
+mesh = SubResource("BoxMesh_perim_z02")
+surface_material_override/0 = SubResource("Mat_oxide_wall")
+
+[node name="WallSouthAetheris" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 35)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallSouthAetheris"]
+shape = SubResource("BoxShape_perim_z02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallSouthAetheris"]
+mesh = SubResource("BoxMesh_perim_z02")
+surface_material_override/0 = SubResource("Mat_aeth_entry")
+
+[node name="WallWest" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 3.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallWest"]
+shape = SubResource("BoxShape_perim_x02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallWest"]
+mesh = SubResource("BoxMesh_perim_x02")
+surface_material_override/0 = SubResource("Mat_oxide_wall")
+
+[node name="WallEast" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 3.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallEast"]
+shape = SubResource("BoxShape_perim_x02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallEast"]
+mesh = SubResource("BoxMesh_perim_x02")
+surface_material_override/0 = SubResource("Mat_oxide_wall")
+
+[node name="WallRunCoreWest" type="StaticBody3D" parent="ArenaNavRegion" groups=["wall_run"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 1.9, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallRunCoreWest"]
+shape = SubResource("BoxShape_core_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallRunCoreWest"]
+mesh = SubResource("BoxMesh_core_wall")
+surface_material_override/0 = SubResource("Mat_wallrun_crimson")
+
+[node name="WallRunCoreEast" type="StaticBody3D" parent="ArenaNavRegion" groups=["wall_run"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 1.9, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallRunCoreEast"]
+shape = SubResource("BoxShape_core_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallRunCoreEast"]
+mesh = SubResource("BoxMesh_core_wall")
+surface_material_override/0 = SubResource("Mat_wallrun_crimson")
+
+[node name="WallRunWestUpper" type="StaticBody3D" parent="ArenaNavRegion" groups=["wall_run"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 2.7, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallRunWestUpper"]
+shape = SubResource("BoxShape_outer_wr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallRunWestUpper"]
+mesh = SubResource("BoxMesh_outer_wr")
+surface_material_override/0 = SubResource("Mat_wallrun_amber")
+
+[node name="WallRunEastUpper" type="StaticBody3D" parent="ArenaNavRegion" groups=["wall_run"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 2.7, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallRunEastUpper"]
+shape = SubResource("BoxShape_outer_wr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallRunEastUpper"]
+mesh = SubResource("BoxMesh_outer_wr")
+surface_material_override/0 = SubResource("Mat_wallrun_amber")
+
+[node name="CoverAsymNorthLeft" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.05, -8.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/CoverAsymNorthLeft"]
+shape = SubResource("BoxShape_cover_wide")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/CoverAsymNorthLeft"]
+mesh = SubResource("BoxMesh_cover_wide")
+surface_material_override/0 = SubResource("Mat_oxide_wall")
+
+[node name="CoverAsymNorthRight" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 1.05, -10.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/CoverAsymNorthRight"]
+shape = SubResource("BoxShape_cover_bunker")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/CoverAsymNorthRight"]
+mesh = SubResource("BoxMesh_cover_bunker")
+surface_material_override/0 = SubResource("Mat_rust_steel")
+
+[node name="CoverAsymSouthRight" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 1.05, 8.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/CoverAsymSouthRight"]
+shape = SubResource("BoxShape_cover_wide")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/CoverAsymSouthRight"]
+mesh = SubResource("BoxMesh_cover_wide")
+surface_material_override/0 = SubResource("Mat_aeth_entry")
+
+[node name="CoverAsymSouthLeft" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.05, 10.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/CoverAsymSouthLeft"]
+shape = SubResource("BoxShape_cover_bunker")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/CoverAsymSouthLeft"]
+mesh = SubResource("BoxMesh_cover_bunker")
+surface_material_override/0 = SubResource("Mat_rust_steel")
+
+[node name="TankFlankWestNorth" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 1.2, -9.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/TankFlankWestNorth"]
+shape = SubResource("BoxShape_flank_tank")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/TankFlankWestNorth"]
+mesh = SubResource("BoxMesh_flank_tank")
+surface_material_override/0 = SubResource("Mat_rust_steel")
+
+[node name="TankFlankEastSouth" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.0, 1.2, 9.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/TankFlankEastSouth"]
+shape = SubResource("BoxShape_flank_tank")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/TankFlankEastSouth"]
+mesh = SubResource("BoxMesh_flank_tank")
+surface_material_override/0 = SubResource("Mat_rust_steel")
+
+[node name="TankFlankWestSouth" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 1.2, 12.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/TankFlankWestSouth"]
+shape = SubResource("BoxShape_flank_tank")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/TankFlankWestSouth"]
+mesh = SubResource("BoxMesh_flank_tank")
+surface_material_override/0 = SubResource("Mat_oxide_wall")
+
+[node name="TankFlankEastNorth" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.0, 1.2, -12.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/TankFlankEastNorth"]
+shape = SubResource("BoxShape_flank_tank")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/TankFlankEastNorth"]
+mesh = SubResource("BoxMesh_flank_tank")
+surface_material_override/0 = SubResource("Mat_oxide_wall")
+
+[node name="PipeSlideSouth" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 16.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/PipeSlideSouth"]
+shape = SubResource("BoxShape_pipe_beam")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/PipeSlideSouth"]
+mesh = SubResource("BoxMesh_pipe_beam")
+surface_material_override/0 = SubResource("Mat_wallrun_amber")
+
+[node name="PipeSlideNorth" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -16.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/PipeSlideNorth"]
+shape = SubResource("BoxShape_pipe_beam")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/PipeSlideNorth"]
+mesh = SubResource("BoxMesh_pipe_beam")
+surface_material_override/0 = SubResource("Mat_wallrun_crimson")
+
+[node name="BaseShieldSouthAetheris" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 22.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/BaseShieldSouthAetheris"]
+shape = SubResource("BoxShape_base_shield02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/BaseShieldSouthAetheris"]
+mesh = SubResource("BoxMesh_base_shield02")
+surface_material_override/0 = SubResource("Mat_aeth_entry")
+
+[node name="BaseShieldNorthOxide" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -22.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/BaseShieldNorthOxide"]
+shape = SubResource("BoxShape_base_shield02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/BaseShieldNorthOxide"]
+mesh = SubResource("BoxMesh_base_shield02")
+surface_material_override/0 = SubResource("Mat_oxide_wall")
+
+[node name="ObjectiveZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+collision_layer = 64
+collision_mask = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObjectiveZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CylShape_obj02")
+
+[node name="ZoneDisc" type="MeshInstance3D" parent="ObjectiveZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("CylMesh_obj02")
+surface_material_override/0 = SubResource("Mat_obj_zone02")
+
+[node name="Team0Spawns" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Marker3D" parent="Team0Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 28.5)
+
+[node name="Spawn2" type="Marker3D" parent="Team0Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.1, 28.5)
+
+[node name="Spawn3" type="Marker3D" parent="Team0Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.1, 28.5)
+
+[node name="Spawn4" type="Marker3D" parent="Team0Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 25.5)
+
+[node name="Team1Spawns" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Marker3D" parent="Team1Spawns"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.1, -28.5)
+
+[node name="Spawn2" type="Marker3D" parent="Team1Spawns"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -7.5, 0.1, -28.5)
+
+[node name="Spawn3" type="Marker3D" parent="Team1Spawns"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7.5, 0.1, -28.5)
+
+[node name="Spawn4" type="Marker3D" parent="Team1Spawns"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -20.5, 0.1, -26.0)
+
+[node name="Spawn5" type="Marker3D" parent="Team1Spawns"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 20.5, 0.1, -26.0)
+
+[node name="Spawn6" type="Marker3D" parent="Team1Spawns"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.1, -25.5)
+
+[node name="IntroFocusPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+
+[node name="IntroWaypoints" type="Node3D" parent="."]
+
+[node name="Shot1_RefineryEntry" type="Marker3D" parent="IntroWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.5, 31.0)
+
+[node name="Shot2_WestUpperWallRun" type="Marker3D" parent="IntroWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.0, 9.2, 13.0)
+
+[node name="Shot3_ReactorCore" type="Marker3D" parent="IntroWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 7.6, -15.0)
+
+[node name="Shot4_OxideFoundry" type="Marker3D" parent="IntroWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.0, -30.5)
+
+[node name="Shot5_EastWallRun" type="Marker3D" parent="IntroWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 8.8, -8.0)
+
+[node name="Shot6_SouthDeploy" type="Marker3D" parent="IntroWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 6.4, 21.5)

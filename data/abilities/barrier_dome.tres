@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"barrier_dome"
+display_name = "Domo de Barrera"
+ability_type = 1
+description = "Despliega un domo energético de 550 HP que bloquea proyectiles externos durante 9 segundos."
+core_energy_cost = 135.0
+passive_core_per_sec = 2.4
+core_energy_per_damage = 0.065
+duration_seconds = 9.0
+effect_radius = 4.8
+speed_multiplier = 1.0
+melee_damage_multiplier = 1.0
+hard_melee_damage_cap = 110.0
+deployable_health = 550.0
+slow_factor = 0.0
+silence_duration = 0.0

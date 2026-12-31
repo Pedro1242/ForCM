@@ -1,0 +1,1014 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/segmented_bar.gd" id="2_segbar"]
+[ext_resource type="Theme" path="res://assets/ui/vanguard_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/heart.svg" id="4_ic_heart"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ammo.svg" id="5_ic_ammo"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/core.svg" id="6_ic_core"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/skull.svg" id="7_ic_skull"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/role_attacker.svg" id="8_ic_role"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/status_camo.svg" id="9_ic_camo"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/status_slow.svg" id="10_ic_slow"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/status_silence.svg" id="11_ic_sil"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/status_reveal.svg" id="12_ic_rev"]
+[ext_resource type="Script" path="res://scripts/ui/reticle_feedback.gd" id="13_reticle_fb"]
+[ext_resource type="Script" path="res://scripts/ui/tactical_compass.gd" id="14_compass"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_perf"]
+bg_color = Color(0.035, 0.062, 0.105, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.78, 0.98, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+bg_color = Color(0.04, 0.068, 0.115, 0.78)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.8, 1, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_keycap"]
+bg_color = Color(0.09, 0.16, 0.25, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.3, 0.86, 1, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_aeth_fill"]
+bg_color = Color(0.2, 0.86, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_oxide_fill"]
+bg_color = Color(1, 0.45, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_respawn_panel"]
+bg_color = Color(0.075, 0.045, 0.065, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.3, 0.24, 0.88)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_respawn_fill"]
+bg_color = Color(1, 0.38, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_streak"]
+bg_color = Color(0.04, 0.068, 0.115, 0.88)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.98, 1, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_wallrun_panel"]
+bg_color = Color(0.035, 0.062, 0.105, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.9, 1, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_wallrun_bg"]
+bg_color = Color(0.06, 0.1, 0.16, 0.92)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_wallrun_fill"]
+bg_color = Color(0.22, 0.9, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="DamageFlash" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.12, 0.12, 0)
+
+[node name="SafeRoot" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairCenter" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dot" type="ColorRect" parent="Root/CrosshairCenter"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.88, 0.97, 1, 0.95)
+
+[node name="TickTop" type="ColorRect" parent="Root/CrosshairCenter"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -16.0
+offset_right = 1.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.88, 0.97, 1, 0.85)
+
+[node name="TickBottom" type="ColorRect" parent="Root/CrosshairCenter"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 8.0
+offset_right = 1.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.88, 0.97, 1, 0.85)
+
+[node name="TickLeft" type="ColorRect" parent="Root/CrosshairCenter"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -1.0
+offset_right = -8.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.88, 0.97, 1, 0.85)
+
+[node name="TickRight" type="ColorRect" parent="Root/CrosshairCenter"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -1.0
+offset_right = 16.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.88, 0.97, 1, 0.85)
+
+[node name="ReticleFeedback" type="Control" parent="Root/CrosshairCenter"]
+layout_mode = 0
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+mouse_filter = 2
+script = ExtResource("13_reticle_fb")
+
+[node name="CrosshairReloadBar" type="ProgressBar" parent="Root/CrosshairCenter"]
+visible = false
+layout_mode = 0
+offset_left = -36.0
+offset_top = 26.0
+offset_right = 36.0
+offset_bottom = 32.0
+mouse_filter = 2
+show_percentage = false
+
+[node name="DamageArcPivot" type="Control" parent="Root/CrosshairCenter"]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[node name="DamageArc" type="ColorRect" parent="Root/CrosshairCenter/DamageArcPivot"]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -68.0
+offset_right = 20.0
+offset_bottom = -58.0
+mouse_filter = 2
+color = Color(1, 0.22, 0.18, 0.92)
+
+[node name="Hitmarker" type="Label" parent="Root/CrosshairCenter"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -14.0
+offset_right = 210.0
+offset_bottom = 14.0
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.08, 0.94)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "✕ 20"
+
+[node name="KillBadge" type="Label" parent="Root/CrosshairCenter"]
+visible = false
+modulate = Color(1, 0.82, 0.22, 1)
+layout_mode = 0
+offset_left = -120.0
+offset_top = 38.0
+offset_right = 120.0
+offset_bottom = 60.0
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.08, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "✦ BAJA CONFIRMADA"
+horizontal_alignment = 1
+
+[node name="ReloadHintLabel" type="Label" parent="Root/CrosshairCenter"]
+visible = false
+modulate = Color(1, 0.72, 0.18, 0.92)
+layout_mode = 0
+offset_left = -90.0
+offset_top = 64.0
+offset_right = 90.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 12
+text = "[R] RECARGAR"
+horizontal_alignment = 1
+
+[node name="WallRunPanel" type="PanelContainer" parent="Root/CrosshairCenter"]
+visible = false
+layout_mode = 0
+offset_left = -64.0
+offset_top = 48.0
+offset_right = 64.0
+offset_bottom = 76.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_wallrun_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/CrosshairCenter/WallRunPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="Root/CrosshairCenter/WallRunPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="WallRunLabel" type="Label" parent="Root/CrosshairCenter/WallRunPanel/Margin/VBox"]
+modulate = Color(0.22, 0.9, 1, 1)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.08, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 10
+text = "WALL-RUN ◄"
+horizontal_alignment = 1
+
+[node name="WallRunBar" type="ProgressBar" parent="Root/CrosshairCenter/WallRunPanel/Margin/VBox"]
+custom_minimum_size = Vector2(110, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBox_wallrun_bg")
+theme_override_styles/fill = SubResource("StyleBox_wallrun_fill")
+value = 100.0
+show_percentage = false
+
+[node name="ControlsPanel" type="PanelContainer" parent="Root/SafeRoot"]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 330.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_perf")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/ControlsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="ControlsLabel" type="Label" parent="Root/SafeRoot/ControlsPanel/Margin"]
+modulate = Color(0.84, 0.93, 1, 0.95)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "CONTROLES PC (F1 ocultar)
+WASD Mover • Shift Sprint • C/Ctrl Slide • Espacio Salto/Wall-Run
+Clic Izq Disparo • Clic Der ADS • R Recarga • V Melee • Q Núcleo
+F3 Monitor FPS • Esc Pausa y Gráficos"
+
+[node name="PerfPanel" type="PanelContainer" parent="Root/SafeRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -246.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 122.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_perf")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/PerfPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Root/SafeRoot/PerfPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="FpsLabel" type="Label" parent="Root/SafeRoot/PerfPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "FPS: 60 (16.7 ms)"
+
+[node name="MetricsLabel" type="Label" parent="Root/SafeRoot/PerfPanel/Margin/VBox"]
+modulate = Color(0.84, 0.9, 0.95, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "CPU: 0.00 ms | Escala 3D: 85%
+Draw Calls: 0
+RAM estática: 0.0 MB
+VRAM: 0.0 MB"
+
+[node name="KillFeedBox" type="VBoxContainer" parent="Root/SafeRoot"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -310.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 124.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="KillSlot0" type="Label" parent="Root/SafeRoot/KillFeedBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="KillSlot1" type="Label" parent="Root/SafeRoot/KillFeedBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="KillSlot2" type="Label" parent="Root/SafeRoot/KillFeedBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="KillSlot3" type="Label" parent="Root/SafeRoot/KillFeedBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="TopCenter" type="VBoxContainer" parent="Root/SafeRoot"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -265.0
+offset_top = 10.0
+offset_right = 265.0
+offset_bottom = 108.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="MatchStatusPanel" type="PanelContainer" parent="Root/SafeRoot/TopCenter"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_perf")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/TopCenter/MatchStatusPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BarsRow" type="HBoxContainer" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="AetherisScoreLabel" type="Label" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow"]
+modulate = Color(0.26, 0.9, 1, 1)
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0"
+horizontal_alignment = 2
+
+[node name="AetherisBar" type="ProgressBar" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBox_aeth_fill")
+value = 0.0
+show_percentage = false
+
+[node name="CenterPillLabel" type="Label" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow"]
+modulate = Color(0.92, 0.97, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "ZONA LIBRE"
+horizontal_alignment = 1
+
+[node name="OxideBar" type="ProgressBar" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBox_oxide_fill")
+value = 0.0
+fill_mode = 1
+show_percentage = false
+
+[node name="OxideScoreLabel" type="Label" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow"]
+modulate = Color(1, 0.5, 0.24, 1)
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0"
+
+[node name="KillsRow" type="HBoxContainer" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="SkullIcon" type="TextureRect" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow/KillsRow"]
+modulate = Color(1, 0.84, 0.32, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("7_ic_skull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KillsCountLabel" type="Label" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox/BarsRow/KillsRow"]
+modulate = Color(1, 0.92, 0.65, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0"
+
+[node name="MatchStatusLabel" type="Label" parent="Root/SafeRoot/TopCenter/MatchStatusPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="TacticalCompass" type="Control" parent="Root/SafeRoot/TopCenter"]
+custom_minimum_size = Vector2(360, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("14_compass")
+
+[node name="BannerLabel" type="Label" parent="Root/SafeRoot/TopCenter"]
+modulate = Color(0.28, 0.92, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "» VISOR DE PULSO ACTIVADO «"
+horizontal_alignment = 1
+
+[node name="StreakPanel" type="PanelContainer" parent="Root/SafeRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.0
+offset_top = 118.0
+offset_right = 165.0
+offset_bottom = 156.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_streak")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/StreakPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 5
+
+[node name="StreakLabel" type="Label" parent="Root/SafeRoot/StreakPanel/Margin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "✦ DOBLE BAJA  •  x2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnnouncerSubtitlePanel" type="PanelContainer" parent="Root/SafeRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -142.0
+offset_right = 260.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_perf")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/AnnouncerSubtitlePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="SubtitleLabel" type="Label" parent="Root/SafeRoot/AnnouncerSubtitlePanel/Margin"]
+modulate = Color(0.9, 0.97, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="BottomLeftCard" type="PanelContainer" parent="Root/SafeRoot"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -102.0
+offset_right = 316.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/BottomLeftCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="BottomLeft" type="VBoxContainer" parent="Root/SafeRoot/BottomLeftCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="OpBadgeRow" type="HBoxContainer" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="OperatorRoleIcon" type="TextureRect" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/OpBadgeRow"]
+modulate = Color(0.28, 0.9, 1, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_ic_role")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OperatorLabel" type="Label" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/OpBadgeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "VEKTOR • ATACANTE"
+
+[node name="StatusIconsRow" type="HBoxContainer" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/OpBadgeRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="IconCamo" type="TextureRect" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/OpBadgeRow/StatusIconsRow"]
+visible = false
+modulate = Color(0.45, 0.92, 1, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("9_ic_camo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconSlow" type="TextureRect" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/OpBadgeRow/StatusIconsRow"]
+visible = false
+modulate = Color(0.4, 0.78, 1, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("10_ic_slow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconSilence" type="TextureRect" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/OpBadgeRow/StatusIconsRow"]
+visible = false
+modulate = Color(1, 0.42, 0.25, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("11_ic_sil")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconReveal" type="TextureRect" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/OpBadgeRow/StatusIconsRow"]
+visible = false
+modulate = Color(1, 0.84, 0.25, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("12_ic_rev")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeartIcon" type="TextureRect" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/HeaderRow"]
+modulate = Color(0.24, 0.9, 0.56, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_ic_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StateLabel" type="Label" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/HeaderRow"]
+modulate = Color(0.72, 0.86, 0.95, 0.85)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "QUIETO • F1 Ayuda"
+
+[node name="VitalsLabel" type="Label" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft/HeaderRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "220 / 220"
+
+[node name="HealthBar" type="Control" parent="Root/SafeRoot/BottomLeftCard/Margin/BottomLeft"]
+custom_minimum_size = Vector2(272, 20)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_segbar")
+max_value = 220.0
+value = 220.0
+segment_value = 20.0
+
+[node name="BottomCenterCard" type="PanelContainer" parent="Root/SafeRoot"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -182.0
+offset_top = -94.0
+offset_right = 182.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/BottomCenterCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="BottomCenter" type="VBoxContainer" parent="Root/SafeRoot/BottomCenterCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="StatusLabel" type="Label" parent="Root/SafeRoot/BottomCenterCard/Margin/BottomCenter"]
+modulate = Color(1, 0.85, 0.3, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="CoreRow" type="HBoxContainer" parent="Root/SafeRoot/BottomCenterCard/Margin/BottomCenter"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="CoreIcon" type="TextureRect" parent="Root/SafeRoot/BottomCenterCard/Margin/BottomCenter/CoreRow"]
+modulate = Color(0.28, 0.9, 1, 1)
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("6_ic_core")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeycapPanel" type="PanelContainer" parent="Root/SafeRoot/BottomCenterCard/Margin/BottomCenter/CoreRow"]
+custom_minimum_size = Vector2(28, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_keycap")
+
+[node name="KeycapLabel" type="Label" parent="Root/SafeRoot/BottomCenterCard/Margin/BottomCenter/CoreRow/KeycapPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoreLabel" type="Label" parent="Root/SafeRoot/BottomCenterCard/Margin/BottomCenter/CoreRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "VISOR DE PULSO • 0%"
+
+[node name="CoreBar" type="Control" parent="Root/SafeRoot/BottomCenterCard/Margin/BottomCenter"]
+custom_minimum_size = Vector2(332, 16)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_segbar")
+max_value = 105.0
+value = 0.0
+segment_value = 21.0
+fill_color = Color(0.22, 0.86, 1, 1)
+
+[node name="BottomRightCard" type="PanelContainer" parent="Root/SafeRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -234.0
+offset_top = -92.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeRoot/BottomRightCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="BottomRight" type="VBoxContainer" parent="Root/SafeRoot/BottomRightCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="WeaponNameLabel" type="Label" parent="Root/SafeRoot/BottomRightCard/Margin/BottomRight"]
+modulate = Color(0.72, 0.86, 0.96, 0.92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "PULSE RIFLE MK-I"
+horizontal_alignment = 2
+
+[node name="AmmoRow" type="HBoxContainer" parent="Root/SafeRoot/BottomRightCard/Margin/BottomRight"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="AmmoIcon" type="TextureRect" parent="Root/SafeRoot/BottomRightCard/Margin/BottomRight/AmmoRow"]
+modulate = Color(0.32, 0.9, 1, 1)
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_ic_ammo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AmmoLabel" type="Label" parent="Root/SafeRoot/BottomRightCard/Margin/BottomRight/AmmoRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "30 / 30"
+horizontal_alignment = 2
+
+[node name="ReloadBar" type="ProgressBar" parent="Root/SafeRoot/BottomRightCard/Margin/BottomRight"]
+visible = false
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+show_percentage = false
+
+[node name="RespawnOverlay" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DeathVignette" type="ColorRect" parent="Root/RespawnOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.02, 0.03, 0.48)
+
+[node name="Center" type="CenterContainer" parent="Root/RespawnOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RespawnPanel" type="PanelContainer" parent="Root/RespawnOverlay/Center"]
+custom_minimum_size = Vector2(390, 146)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_respawn_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/RespawnOverlay/Center/RespawnPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Root/RespawnOverlay/Center/RespawnPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="RespawnTitle" type="Label" parent="Root/RespawnOverlay/Center/RespawnPanel/Margin/VBox"]
+modulate = Color(1, 0.34, 0.28, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ELIMINADO"
+horizontal_alignment = 1
+
+[node name="KillerLabel" type="Label" parent="Root/RespawnOverlay/Center/RespawnPanel/Margin/VBox"]
+modulate = Color(0.88, 0.92, 0.96, 0.92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Eliminado por: Fuego hostil"
+horizontal_alignment = 1
+
+[node name="RespawnCountdownLabel" type="Label" parent="Root/RespawnOverlay/Center/RespawnPanel/Margin/VBox"]
+modulate = Color(1, 0.86, 0.35, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "REAPARECIENDO EN 5.0 s"
+horizontal_alignment = 1
+
+[node name="RespawnProgressBar" type="ProgressBar" parent="Root/RespawnOverlay/Center/RespawnPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBox_respawn_fill")
+value = 0.0
+show_percentage = false
+
+[node name="IntroOverlay" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopHeader" type="VBoxContainer" parent="Root/IntroOverlay"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 14.0
+offset_right = 260.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="IntroMapLabel" type="Label" parent="Root/IntroOverlay/TopHeader"]
+modulate = Color(0.32, 0.9, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "ARENA SECTOR 01"
+horizontal_alignment = 1
+
+[node name="IntroModeLabel" type="Label" parent="Root/IntroOverlay/TopHeader"]
+modulate = Color(0.84, 0.92, 0.98, 0.92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "CONTROL DE ZONA 4v4"
+horizontal_alignment = 1
+
+[node name="CountdownPanel" type="PanelContainer" parent="Root/IntroOverlay"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -64.0
+offset_right = 150.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_perf")
+
+[node name="Margin" type="MarginContainer" parent="Root/IntroOverlay/CountdownPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="IntroCountdownLabel" type="Label" parent="Root/IntroOverlay/CountdownPanel/Margin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "DESPLIEGUE EN 20 s"
+horizontal_alignment = 1

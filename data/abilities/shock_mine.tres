@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"shock_mine"
+display_name = "Mina de Choque"
+ability_type = 3
+description = "Despliega una mina que ralentiza e inhabilita habilidades enemigas en área durante 3 segundos."
+core_energy_cost = 100.0
+passive_core_per_sec = 2.9
+core_energy_per_damage = 0.08
+duration_seconds = 15.0
+effect_radius = 6.0
+speed_multiplier = 1.0
+melee_damage_multiplier = 1.0
+hard_melee_damage_cap = 100.0
+deployable_health = 80.0
+slow_factor = 0.45
+silence_duration = 3.0

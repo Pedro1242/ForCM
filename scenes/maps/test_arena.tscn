@@ -1,0 +1,219 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/test_arena_controller.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/maps/training_target.tscn" id="4_target"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_settings_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://scenes/bots/bot_operator.tscn" id="6_bot"]
+[ext_resource type="Resource" path="res://data/operators/vektor.tres" id="7_vektor"]
+[ext_resource type="Resource" path="res://data/operators/bastion.tres" id="8_bastion"]
+[ext_resource type="Resource" path="res://data/operators/wraith.tres" id="9_wraith"]
+[ext_resource type="Resource" path="res://data/operators/volt.tres" id="10_volt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls_layer.tscn" id="11_touch"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_aetheris"]
+sky_top_color = Color(0.11, 0.22, 0.36, 1)
+sky_horizon_color = Color(0.45, 0.62, 0.76, 1)
+ground_bottom_color = Color(0.12, 0.14, 0.18, 1)
+ground_horizon_color = Color(0.28, 0.35, 0.42, 1)
+
+[sub_resource type="Sky" id="Sky_aetheris"]
+sky_material = SubResource("SkyMat_aetheris")
+
+[sub_resource type="Environment" id="Env_aetheris"]
+background_mode = 2
+sky = SubResource("Sky_aetheris")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="NavigationMesh" id="NavMesh_arena"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 1.75
+agent_radius = 0.5
+agent_max_climb = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(44, 1, 44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(44, 1, 44)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.18, 0.21, 0.26, 1)
+roughness = 0.75
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wallrun"]
+size = Vector3(0.6, 4.2, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wallrun"]
+size = Vector3(0.6, 4.2, 14)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wallrun"]
+albedo_color = Color(0.12, 0.72, 0.92, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.08, 0.55, 0.85, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slidebeam"]
+size = Vector3(6.0, 1.4, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_slidebeam"]
+size = Vector3(6.0, 1.4, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_oxide_cover"]
+albedo_color = Color(0.32, 0.34, 0.38, 1)
+roughness = 0.55
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cover"]
+size = Vector3(4.2, 2.4, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover"]
+size = Vector3(4.2, 2.4, 0.8)
+
+[sub_resource type="CylinderShape3D" id="CylShape_obj"]
+height = 2.4
+radius = 3.8
+
+[sub_resource type="CylinderMesh" id="CylMesh_obj"]
+top_radius = 3.8
+bottom_radius = 3.8
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Mat_obj_zone"]
+transparency = 1
+albedo_color = Color(0.18, 0.85, 1, 0.32)
+emission_enabled = true
+emission = Color(0.18, 0.85, 1, 1)
+emission_energy_multiplier = 0.9
+
+[node name="TestArena" type="Node3D"]
+script = ExtResource("1_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_aetheris")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+shadow_enabled = true
+
+[node name="ArenaNavRegion" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_arena")
+
+[node name="Floor" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/Floor"]
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="WallRunPanelLeft" type="StaticBody3D" parent="ArenaNavRegion" groups=["wall_run"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 2.2, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallRunPanelLeft"]
+shape = SubResource("BoxShape3D_wallrun")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallRunPanelLeft"]
+mesh = SubResource("BoxMesh_wallrun")
+surface_material_override/0 = SubResource("Mat_wallrun")
+
+[node name="WallRunPanelRight" type="StaticBody3D" parent="ArenaNavRegion" groups=["wall_run"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.2, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/WallRunPanelRight"]
+shape = SubResource("BoxShape3D_wallrun")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/WallRunPanelRight"]
+mesh = SubResource("BoxMesh_wallrun")
+surface_material_override/0 = SubResource("Mat_wallrun")
+
+[node name="SlideUnderBarrier" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 6.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/SlideUnderBarrier"]
+shape = SubResource("BoxShape3D_slidebeam")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/SlideUnderBarrier"]
+mesh = SubResource("BoxMesh_slidebeam")
+surface_material_override/0 = SubResource("Mat_oxide_cover")
+
+[node name="CoverWallLeft" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 1.2, -5.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/CoverWallLeft"]
+shape = SubResource("BoxShape3D_cover")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/CoverWallLeft"]
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = SubResource("Mat_oxide_cover")
+
+[node name="CoverWallRight" type="StaticBody3D" parent="ArenaNavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 1.2, -5.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaNavRegion/CoverWallRight"]
+shape = SubResource("BoxShape3D_cover")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaNavRegion/CoverWallRight"]
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = SubResource("Mat_oxide_cover")
+
+[node name="ObjectiveZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+collision_layer = 64
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObjectiveZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylShape_obj")
+
+[node name="ZoneDisc" type="MeshInstance3D" parent="ObjectiveZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylMesh_obj")
+surface_material_override/0 = SubResource("Mat_obj_zone")
+
+[node name="TargetCenter" parent="." instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 8)
+
+[node name="TargetLeft" parent="." instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 11)
+
+[node name="TargetRight" parent="." instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 14)
+
+[node name="AllyBastion" parent="." instance=ExtResource("6_bot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.1, 12.5)
+operator_data = ExtResource("8_bastion")
+team_id = 0
+
+[node name="EnemyVektor" parent="." instance=ExtResource("6_bot")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.1, -14.5)
+operator_data = ExtResource("7_vektor")
+team_id = 1
+
+[node name="EnemyWraith" parent="." instance=ExtResource("6_bot")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -11.5, 0.1, -13.5)
+operator_data = ExtResource("9_wraith")
+team_id = 1
+
+[node name="EnemyVolt" parent="." instance=ExtResource("6_bot")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 11.5, 0.1, -13.5)
+operator_data = ExtResource("10_volt")
+team_id = 1
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 14)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseSettingsMenu" parent="." instance=ExtResource("5_pause")]
+
+[node name="TouchControlsLayer" parent="." instance=ExtResource("11_touch")]

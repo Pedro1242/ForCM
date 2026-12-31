@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="OperatorData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/operator_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/weapons/ar_pulse_mk1.tres" id="2_weapon"]
+[ext_resource type="Resource" path="res://data/abilities/pulse_visor.tres" id="3_ability"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/vektor.glb" id="4_char_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/weapons/ar_pulse_mk1.glb" id="5_weap_glb"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"vektor"
+display_name = "Vektor"
+role = 0
+faction = 0
+lore_bio = "Operador táctico de Aetheris especializado en presión constante y reconocimiento en línea media."
+accent_color = Color(0.18, 0.72, 1, 1)
+max_health = 220.0
+health_regen_per_sec = 16.0
+health_regen_delay = 4.5
+walk_speed = 5.6
+sprint_speed = 8.5
+jump_velocity = 5.3
+slide_speed = 11.6
+wall_run_speed = 9.4
+primary_weapon = ExtResource("2_weapon")
+core_ability = ExtResource("3_ability")
+base_melee_damage = 45.0
+melee_cooldown = 0.85
+character_model_scene = ExtResource("4_char_glb")
+weapon_model_scene = ExtResource("5_weap_glb")
+model_yaw_offset_deg = 0.0
+model_scale = 1.0
+unlocked_by_default = true
+unlock_account_level = 1
+unlock_credits_cost = 0

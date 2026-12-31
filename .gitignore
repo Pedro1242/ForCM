@@ -1,0 +1,17 @@
+# Godot 4 cache & local builds
+.godot/
+builds/
+*.keystore
+*.jks
+*.apk
+*.aab
+*.exe
+*.pck
+
+# Local env / secrets (never commit!)
+.env
+.env.*
+*.tmp
+__pycache__/
+Thumbs.db
+.DS_Store

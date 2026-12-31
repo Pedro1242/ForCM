@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="OperatorData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/operator_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/weapons/smg_arc.tres" id="2_weapon"]
+[ext_resource type="Resource" path="res://data/abilities/shock_mine.tres" id="3_ability"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/volt.glb" id="4_char_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/weapons/smg_arc.glb" id="5_weap_glb"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"volt"
+display_name = "Volt"
+role = 3
+faction = 1
+lore_bio = "Especialista en guerra electrónica de Oxide que controla cuellos de botella con trampas de choque."
+accent_color = Color(1, 0.65, 0.15, 1)
+max_health = 220.0
+health_regen_per_sec = 16.0
+health_regen_delay = 4.2
+walk_speed = 5.8
+sprint_speed = 8.7
+jump_velocity = 5.3
+slide_speed = 11.8
+wall_run_speed = 9.5
+primary_weapon = ExtResource("2_weapon")
+core_ability = ExtResource("3_ability")
+base_melee_damage = 45.0
+melee_cooldown = 0.85
+character_model_scene = ExtResource("4_char_glb")
+weapon_model_scene = ExtResource("5_weap_glb")
+model_yaw_offset_deg = 0.0
+model_scale = 1.0
+unlocked_by_default = false
+unlock_account_level = 5
+unlock_credits_cost = 1800

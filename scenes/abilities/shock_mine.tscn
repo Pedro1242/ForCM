@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/shock_mine.gd" id="1_mine"]
+
+[sub_resource type="CylinderShape3D" id="CylShape_body"]
+height = 0.25
+radius = 0.35
+
+[sub_resource type="CylinderMesh" id="CylMesh_mine"]
+top_radius = 0.28
+bottom_radius = 0.34
+height = 0.16
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat_mine"]
+albedo_color = Color(1, 0.65, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.55, 0.1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="SphereShape3D" id="SphereShape_trigger"]
+radius = 3.5
+
+[sub_resource type="CylinderMesh" id="CylMesh_pulse"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.08
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="Mat_pulse"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.18, 0.55)
+
+[node name="ShockMine" type="StaticBody3D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_mine")
+
+[node name="BodyCollider" type="CollisionShape3D" parent="."]
+shape = SubResource("CylShape_body")
+
+[node name="MineMesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("CylMesh_mine")
+surface_material_override/0 = SubResource("Mat_mine")
+
+[node name="TriggerArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 12
+
+[node name="TriggerShape" type="CollisionShape3D" parent="TriggerArea"]
+shape = SubResource("SphereShape_trigger")
+
+[node name="PulseRing" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("CylMesh_pulse")
+surface_material_override/0 = SubResource("Mat_pulse")

@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/match_manager.gd" id="1_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_settings_menu.tscn" id="3_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls_layer.tscn" id="5_touch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/match_summary_overlay.tscn" id="6_summary"]
+
+[node name="MatchBootstrap" type="Node3D"]
+script = ExtResource("1_mgr")
+
+[node name="MapContainer" type="Node3D" parent="."]
+
+[node name="ActorsContainer" type="Node3D" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="TouchControlsLayer" parent="." instance=ExtResource("5_touch")]
+
+[node name="PauseSettingsMenu" parent="." instance=ExtResource("3_pause")]
+
+[node name="SummaryLayer" parent="." instance=ExtResource("6_summary")]

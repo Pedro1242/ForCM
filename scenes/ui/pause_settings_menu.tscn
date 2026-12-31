@@ -1,0 +1,359 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_settings_menu.gd" id="1_pause"]
+[ext_resource type="Theme" path="res://assets/ui/vanguard_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.05, 0.08, 0.135, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.78, 1, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="PauseSettingsMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_pause")
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.02, 0.04, 0.07, 0.68)
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Margin" type="MarginContainer" parent="Overlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Overlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Overlay/Center/Panel/Margin/VBox"]
+modulate = Color(0.32, 0.92, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "PAUSA — GRÁFICOS, AUDIO Y CONTROLES TÁCTILES"
+horizontal_alignment = 1
+
+[node name="PresetStatusLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox"]
+modulate = Color(0.75, 0.9, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Perfil activo: MEDIO"
+horizontal_alignment = 1
+
+[node name="PresetButtons" type="HBoxContainer" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BtnLow" type="Button" parent="Overlay/Center/Panel/Margin/VBox/PresetButtons"]
+custom_minimum_size = Vector2(148, 32)
+layout_mode = 2
+text = "BAJO (iGPU)"
+
+[node name="BtnMedium" type="Button" parent="Overlay/Center/Panel/Margin/VBox/PresetButtons"]
+custom_minimum_size = Vector2(148, 32)
+layout_mode = 2
+text = "MEDIO (60 FPS)"
+
+[node name="BtnHigh" type="Button" parent="Overlay/Center/Panel/Margin/VBox/PresetButtons"]
+custom_minimum_size = Vector2(148, 32)
+layout_mode = 2
+text = "ALTO"
+
+[node name="Sep1" type="HSeparator" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="SettingsScroll" type="ScrollContainer" parent="Overlay/Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 270)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="ScaleLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Escala de Resolución 3D"
+
+[node name="ScaleOption" type="OptionButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+
+[node name="MsaaLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Antialiasing MSAA 3D"
+
+[node name="MsaaOption" type="OptionButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+
+[node name="ShadowLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Calidad de Sombras"
+
+[node name="ShadowOption" type="OptionButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+
+[node name="GlowLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Glow / Postprocesado"
+
+[node name="GlowToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+text = "Activo"
+
+[node name="VsyncLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "V-Sync"
+
+[node name="VsyncToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+text = "Activo"
+
+[node name="FpsLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Límite de FPS"
+
+[node name="FpsOption" type="OptionButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+
+[node name="PerfLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Monitor de Rendimiento (F3)"
+
+[node name="PerfToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+text = "Mostrar"
+
+[node name="VolumeLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumen Maestro (SFX)"
+
+[node name="VolumeSlider" type="HSlider" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 20)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.75
+
+[node name="MusicVolLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumen Música"
+
+[node name="MusicVolSlider" type="HSlider" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 20)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.6
+
+[node name="AnnouncerVolLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumen Narrador (LATAM)"
+
+[node name="AnnouncerVolSlider" type="HSlider" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 20)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="SubtitlesLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Subtítulos Narrador"
+
+[node name="SubtitlesToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+text = "Activos"
+
+[node name="TouchHeaderLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+modulate = Color(0.32, 0.92, 1, 1)
+layout_mode = 2
+text = "— CONTROLES TÁCTILES (ANDROID / PC) —"
+
+[node name="TouchHeaderSpacer" type="Control" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+
+[node name="TouchSimLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Simular controles táctiles (PC)"
+
+[node name="TouchSimToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+text = "Activar"
+
+[node name="TouchPresetLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Preset de Layout Táctil"
+
+[node name="TouchPresetOption" type="OptionButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+
+[node name="TouchSensLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sensibilidad Cámara Táctil"
+
+[node name="TouchSensSlider" type="HSlider" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 20)
+layout_mode = 2
+min_value = 0.002
+max_value = 0.014
+step = 0.0005
+value = 0.0055
+
+[node name="TouchAdsLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Modo ADS Táctil"
+
+[node name="TouchAdsOption" type="OptionButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 0)
+layout_mode = 2
+
+[node name="TouchLeftFireLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Botón Disparo Izquierdo (Claw)"
+
+[node name="TouchLeftFireToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+text = "Mostrar"
+
+[node name="TouchAutoFireLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Auto-Disparo Táctil"
+
+[node name="TouchAutoFireToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+text = "Desactivado"
+
+[node name="TouchScaleLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Escala Botones Táctiles"
+
+[node name="TouchScaleSlider" type="HSlider" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 20)
+layout_mode = 2
+min_value = 0.7
+max_value = 1.35
+step = 0.05
+value = 1.0
+
+[node name="TouchOpacityLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opacidad Controles Táctiles"
+
+[node name="TouchOpacitySlider" type="HSlider" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 20)
+layout_mode = 2
+min_value = 0.35
+max_value = 1.0
+step = 0.05
+value = 0.82
+
+[node name="TouchHapticsLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vibración Háptica (Móvil)"
+
+[node name="TouchHapticsToggle" type="CheckButton" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+button_pressed = true
+text = "Activa"
+
+[node name="TouchDeadzoneLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Zona Muerta Joystick"
+
+[node name="TouchDeadzoneSlider" type="HSlider" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 20)
+layout_mode = 2
+min_value = 0.04
+max_value = 0.3
+step = 0.02
+value = 0.14
+
+[node name="TouchEditLabel" type="Label" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Posición Personalizada"
+
+[node name="BtnEditTouchLayout" type="Button" parent="Overlay/Center/Panel/Margin/VBox/SettingsScroll/Grid"]
+custom_minimum_size = Vector2(215, 30)
+layout_mode = 2
+text = "Mover Botones en Pantalla"
+
+[node name="Sep2" type="HSeparator" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Overlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnResume" type="Button" parent="Overlay/Center/Panel/Margin/VBox/Actions"]
+custom_minimum_size = Vector2(150, 36)
+layout_mode = 2
+text = "Reanudar (Esc)"
+
+[node name="BtnLobby" type="Button" parent="Overlay/Center/Panel/Margin/VBox/Actions"]
+custom_minimum_size = Vector2(150, 36)
+layout_mode = 2
+text = "Volver al Lobby"
+
+[node name="BtnQuit" type="Button" parent="Overlay/Center/Panel/Margin/VBox/Actions"]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+text = "Salir"

@@ -1,0 +1,27 @@
+services:
+  vanguard-zone-control:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vanguard_zone_control
+    restart: unless-stopped
+    ports:
+      - "24565:24565/udp"
+    environment:
+      VANGUARD_PORT: "24565"
+      VANGUARD_MODE: "zone_control"
+      VANGUARD_DIFFICULTY: "normal"
+
+  # Opcional: levanta una segunda sala dedicada en Modo Horda PvE (descomenta si la quieres)
+  # vanguard-horde:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: vanguard_horde
+  #   restart: unless-stopped
+  #   ports:
+  #     - "24566:24566/udp"
+  #   environment:
+  #     VANGUARD_PORT: "24566"
+  #     VANGUARD_MODE: "horde"
+  #     VANGUARD_DIFFICULTY: "normal"
